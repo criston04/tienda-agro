@@ -1,0 +1,5 @@
+# Secretos: nunca se versionan (se versiona solo .env.example)
+.env
+.env.*
+!.env.example
+node_modules/

@@ -1,0 +1,16 @@
+{
+  "name": "tienda-agro-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interfaz web (React con Next.js, exportada como SPA estática) del Sistema web para una tienda agropecuaria",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}
