@@ -1,0 +1,783 @@
+{
+  "categoria": [
+    {
+      "id_categoria": 1,
+      "nombre": "Animales vivos",
+      "descripcion": "Pollitos BB y conejos de recría, por lotes con fecha de entrega y cupo.",
+      "tipo_control": "LOTE_ANIMAL",
+      "orden": 1,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_categoria": 2,
+      "nombre": "Alimentos balanceados",
+      "descripcion": "Alimento formulado por etapa: inicio, crecimiento y engorde.",
+      "tipo_control": "STOCK",
+      "orden": 2,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_categoria": 3,
+      "nombre": "Granos",
+      "descripcion": "Maíz amarillo duro entero o molido, por sacos.",
+      "tipo_control": "STOCK",
+      "orden": 3,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_categoria": 4,
+      "nombre": "Medicinas veterinarias",
+      "descripcion": "Antibióticos y biológicos de uso veterinario.",
+      "tipo_control": "STOCK_CON_VENCIMIENTO",
+      "orden": 4,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_categoria": 5,
+      "nombre": "Suplementos y vitaminas",
+      "descripcion": "Vitaminas, minerales y electrolitos para aves y conejos.",
+      "tipo_control": "STOCK_CON_VENCIMIENTO",
+      "orden": 5,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    }
+  ],
+  "producto": [
+    {
+      "id_producto": 1,
+      "id_categoria": 1,
+      "nombre": "Pollito BB Cobb 500",
+      "descripcion": "Pollito de un día de la línea de carne Cobb 500, entregado en caja térmica el día de la eclosión. Se reserva por lote.",
+      "imagen_url": "/img/productos/pollito-bb-cobb-500.jpg",
+      "precio_unitario": "3.20",
+      "unidad_medida": "unidad",
+      "cantidad_minima_pedido": 25,
+      "stock_minimo": 0,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 2,
+      "id_categoria": 1,
+      "nombre": "Conejo de recría Nueva Zelanda",
+      "descripcion": "Gazapo destetado de raza Nueva Zelanda blanco, de 35 a 45 días de edad. Se reserva por camada.",
+      "imagen_url": "/img/productos/conejo-nueva-zelanda.jpg",
+      "precio_unitario": "28.00",
+      "unidad_medida": "unidad",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 0,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 3,
+      "id_categoria": 2,
+      "nombre": "Alimento balanceado de inicio para pollos",
+      "descripcion": "Alimento en migaja para pollos de carne de 1 a 21 días.",
+      "imagen_url": "/img/productos/balanceado-inicio-pollos.jpg",
+      "precio_unitario": "118.00",
+      "unidad_medida": "saco de 40 kg",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 20,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 4,
+      "id_categoria": 2,
+      "nombre": "Alimento balanceado de engorde para pollos",
+      "descripcion": "Alimento peletizado para pollos de carne desde el día 22 hasta la saca.",
+      "imagen_url": "/img/productos/balanceado-engorde-pollos.jpg",
+      "precio_unitario": "132.00",
+      "unidad_medida": "saco de 50 kg",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 20,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 5,
+      "id_categoria": 2,
+      "nombre": "Alimento balanceado para conejos de recría",
+      "descripcion": "Alimento peletizado con fibra para conejos en recría y engorde.",
+      "imagen_url": "/img/productos/balanceado-conejos.jpg",
+      "precio_unitario": "105.00",
+      "unidad_medida": "saco de 40 kg",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 30,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 6,
+      "id_categoria": 3,
+      "nombre": "Maíz amarillo duro entero",
+      "descripcion": "Maíz amarillo duro seco y limpio, grano entero.",
+      "imagen_url": "/img/productos/maiz-amarillo-entero.jpg",
+      "precio_unitario": "78.00",
+      "unidad_medida": "saco de 50 kg",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 30,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 7,
+      "id_categoria": 3,
+      "nombre": "Maíz amarillo duro molido",
+      "descripcion": "Maíz amarillo duro molido, listo para mezclar en la ración.",
+      "imagen_url": "/img/productos/maiz-amarillo-molido.jpg",
+      "precio_unitario": "84.00",
+      "unidad_medida": "saco de 50 kg",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 15,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 8,
+      "id_categoria": 4,
+      "nombre": "Enrofloxacina 10 % solución oral",
+      "descripcion": "Antibiótico de amplio espectro para administrar en el agua de bebida.",
+      "imagen_url": "/img/productos/enrofloxacina-10.jpg",
+      "precio_unitario": "24.00",
+      "unidad_medida": "frasco de 100 ml",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 10,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 9,
+      "id_categoria": 4,
+      "nombre": "Oxitetraciclina 20 % polvo soluble",
+      "descripcion": "Antibiótico en polvo soluble para el agua de bebida.",
+      "imagen_url": "/img/productos/oxitetraciclina-20.jpg",
+      "precio_unitario": "9.50",
+      "unidad_medida": "sobre de 100 g",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 20,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 10,
+      "id_categoria": 4,
+      "nombre": "Vacuna Newcastle cepa La Sota",
+      "descripcion": "Vacuna viva liofilizada contra la enfermedad de Newcastle. Requiere cadena de frío.",
+      "imagen_url": "/img/productos/vacuna-newcastle.jpg",
+      "precio_unitario": "32.00",
+      "unidad_medida": "frasco de 1000 dosis",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 5,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 11,
+      "id_categoria": 5,
+      "nombre": "Complejo B con electrolitos polvo soluble",
+      "descripcion": "Vitaminas del complejo B y electrolitos para la recepción de pollitos y periodos de estrés por calor.",
+      "imagen_url": "/img/productos/complejo-b-electrolitos.jpg",
+      "precio_unitario": "8.00",
+      "unidad_medida": "sobre de 100 g",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 20,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    },
+    {
+      "id_producto": 12,
+      "id_categoria": 5,
+      "nombre": "Vitaminas AD3E solución oral",
+      "descripcion": "Vitaminas A, D3 y E para el agua de bebida en etapas de crecimiento.",
+      "imagen_url": "/img/productos/vitaminas-ad3e.jpg",
+      "precio_unitario": "18.50",
+      "unidad_medida": "frasco de 100 ml",
+      "cantidad_minima_pedido": 1,
+      "stock_minimo": 10,
+      "activo": 1,
+      "fecha_registro": "2026-11-10T02:06:08.000Z"
+    }
+  ],
+  "ficha_tecnica": [
+    {
+      "id_ficha_tecnica": 1,
+      "id_producto": 1,
+      "atributo": "Especie de destino",
+      "valor": "Pollos de carne",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 2,
+      "id_producto": 1,
+      "atributo": "Raza o línea",
+      "valor": "Cobb 500",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 3,
+      "id_producto": 1,
+      "atributo": "Edad a la entrega",
+      "valor": "1 día",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 4,
+      "id_producto": 1,
+      "atributo": "Presentación",
+      "valor": "Caja térmica de 100 pollitos; mínimo 25 por reserva",
+      "orden": 4
+    },
+    {
+      "id_ficha_tecnica": 5,
+      "id_producto": 2,
+      "atributo": "Especie de destino",
+      "valor": "Conejos",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 6,
+      "id_producto": 2,
+      "atributo": "Raza o línea",
+      "valor": "Nueva Zelanda blanco",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 7,
+      "id_producto": 2,
+      "atributo": "Edad a la entrega",
+      "valor": "35 a 45 días (destetado)",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 8,
+      "id_producto": 2,
+      "atributo": "Presentación",
+      "valor": "Unidad, en jaba de transporte",
+      "orden": 4
+    },
+    {
+      "id_ficha_tecnica": 9,
+      "id_producto": 3,
+      "atributo": "Especie de destino",
+      "valor": "Pollos de carne",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 10,
+      "id_producto": 3,
+      "atributo": "Etapa",
+      "valor": "Inicio (1 a 21 días)",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 11,
+      "id_producto": 3,
+      "atributo": "Aporte proteico",
+      "valor": "21 % de proteína cruda",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 12,
+      "id_producto": 3,
+      "atributo": "Presentación",
+      "valor": "Saco de 40 kg, en migaja",
+      "orden": 4
+    },
+    {
+      "id_ficha_tecnica": 13,
+      "id_producto": 4,
+      "atributo": "Especie de destino",
+      "valor": "Pollos de carne",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 14,
+      "id_producto": 4,
+      "atributo": "Etapa",
+      "valor": "Engorde (22 días a la saca)",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 15,
+      "id_producto": 4,
+      "atributo": "Aporte proteico",
+      "valor": "18 % de proteína cruda",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 16,
+      "id_producto": 4,
+      "atributo": "Presentación",
+      "valor": "Saco de 50 kg, peletizado",
+      "orden": 4
+    },
+    {
+      "id_ficha_tecnica": 17,
+      "id_producto": 5,
+      "atributo": "Especie de destino",
+      "valor": "Conejos",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 18,
+      "id_producto": 5,
+      "atributo": "Etapa",
+      "valor": "Recría y engorde",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 19,
+      "id_producto": 5,
+      "atributo": "Aporte proteico",
+      "valor": "16 % de proteína cruda",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 20,
+      "id_producto": 5,
+      "atributo": "Fibra",
+      "valor": "14 % de fibra cruda",
+      "orden": 4
+    },
+    {
+      "id_ficha_tecnica": 21,
+      "id_producto": 5,
+      "atributo": "Presentación",
+      "valor": "Saco de 40 kg, peletizado",
+      "orden": 5
+    },
+    {
+      "id_ficha_tecnica": 22,
+      "id_producto": 6,
+      "atributo": "Especie de destino",
+      "valor": "Aves y conejos",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 23,
+      "id_producto": 6,
+      "atributo": "Aporte proteico",
+      "valor": "8 % de proteína cruda (aporte principal: energía)",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 24,
+      "id_producto": 6,
+      "atributo": "Presentación",
+      "valor": "Saco de 50 kg, grano entero",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 25,
+      "id_producto": 7,
+      "atributo": "Especie de destino",
+      "valor": "Aves y conejos",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 26,
+      "id_producto": 7,
+      "atributo": "Aporte proteico",
+      "valor": "8 % de proteína cruda (aporte principal: energía)",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 27,
+      "id_producto": 7,
+      "atributo": "Presentación",
+      "valor": "Saco de 50 kg, molido",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 28,
+      "id_producto": 8,
+      "atributo": "Especie de destino",
+      "valor": "Aves",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 29,
+      "id_producto": 8,
+      "atributo": "Principio activo",
+      "valor": "Enrofloxacina 100 mg/ml",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 30,
+      "id_producto": 8,
+      "atributo": "Dosis referencial",
+      "valor": "1 ml por cada 2 litros de agua de bebida, de 3 a 5 días",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 31,
+      "id_producto": 8,
+      "atributo": "Periodo de retiro",
+      "valor": "7 días antes del beneficio",
+      "orden": 4
+    },
+    {
+      "id_ficha_tecnica": 32,
+      "id_producto": 8,
+      "atributo": "Presentación",
+      "valor": "Frasco de 100 ml",
+      "orden": 5
+    },
+    {
+      "id_ficha_tecnica": 33,
+      "id_producto": 9,
+      "atributo": "Especie de destino",
+      "valor": "Aves y conejos",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 34,
+      "id_producto": 9,
+      "atributo": "Principio activo",
+      "valor": "Oxitetraciclina clorhidrato 200 mg/g",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 35,
+      "id_producto": 9,
+      "atributo": "Dosis referencial",
+      "valor": "1 g por cada 2 litros de agua de bebida, de 5 a 7 días",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 36,
+      "id_producto": 9,
+      "atributo": "Periodo de retiro",
+      "valor": "7 días antes del beneficio",
+      "orden": 4
+    },
+    {
+      "id_ficha_tecnica": 37,
+      "id_producto": 9,
+      "atributo": "Presentación",
+      "valor": "Sobre de 100 g",
+      "orden": 5
+    },
+    {
+      "id_ficha_tecnica": 38,
+      "id_producto": 10,
+      "atributo": "Especie de destino",
+      "valor": "Aves",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 39,
+      "id_producto": 10,
+      "atributo": "Tipo",
+      "valor": "Vacuna viva liofilizada, cepa La Sota",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 40,
+      "id_producto": 10,
+      "atributo": "Dosis referencial",
+      "valor": "1 dosis por ave, vía ocular o en el agua de bebida",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 41,
+      "id_producto": 10,
+      "atributo": "Conservación",
+      "valor": "Refrigerada entre 2 y 8 °C",
+      "orden": 4
+    },
+    {
+      "id_ficha_tecnica": 42,
+      "id_producto": 10,
+      "atributo": "Presentación",
+      "valor": "Frasco de 1000 dosis",
+      "orden": 5
+    },
+    {
+      "id_ficha_tecnica": 43,
+      "id_producto": 11,
+      "atributo": "Especie de destino",
+      "valor": "Aves y conejos",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 44,
+      "id_producto": 11,
+      "atributo": "Composición",
+      "valor": "Vitaminas B1, B2, B6 y B12, sodio y potasio",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 45,
+      "id_producto": 11,
+      "atributo": "Dosis referencial",
+      "valor": "1 g por litro de agua de bebida, de 3 a 5 días",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 46,
+      "id_producto": 11,
+      "atributo": "Presentación",
+      "valor": "Sobre de 100 g",
+      "orden": 4
+    },
+    {
+      "id_ficha_tecnica": 47,
+      "id_producto": 12,
+      "atributo": "Especie de destino",
+      "valor": "Aves y conejos",
+      "orden": 1
+    },
+    {
+      "id_ficha_tecnica": 48,
+      "id_producto": 12,
+      "atributo": "Composición",
+      "valor": "Vitamina A, vitamina D3 y vitamina E",
+      "orden": 2
+    },
+    {
+      "id_ficha_tecnica": 49,
+      "id_producto": 12,
+      "atributo": "Dosis referencial",
+      "valor": "1 ml por cada 4 litros de agua de bebida, de 3 a 5 días",
+      "orden": 3
+    },
+    {
+      "id_ficha_tecnica": 50,
+      "id_producto": 12,
+      "atributo": "Presentación",
+      "valor": "Frasco de 100 ml",
+      "orden": 4
+    }
+  ],
+  "lote_animal": [
+    {
+      "id_lote_animal": 1,
+      "id_producto": 1,
+      "fecha_entrega": "2026-11-16",
+      "cupo_total": 2000,
+      "cupo_disponible": 2000,
+      "precio_unitario": "3.20",
+      "estado": "ABIERTO",
+      "id_usuario_registro": null,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_lote_animal": 2,
+      "id_producto": 1,
+      "fecha_entrega": "2026-11-23",
+      "cupo_total": 2000,
+      "cupo_disponible": 2000,
+      "precio_unitario": "3.20",
+      "estado": "ABIERTO",
+      "id_usuario_registro": null,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_lote_animal": 3,
+      "id_producto": 1,
+      "fecha_entrega": "2026-11-30",
+      "cupo_total": 1500,
+      "cupo_disponible": 1500,
+      "precio_unitario": "3.30",
+      "estado": "ABIERTO",
+      "id_usuario_registro": null,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_lote_animal": 4,
+      "id_producto": 2,
+      "fecha_entrega": "2026-11-19",
+      "cupo_total": 60,
+      "cupo_disponible": 60,
+      "precio_unitario": "28.00",
+      "estado": "ABIERTO",
+      "id_usuario_registro": null,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_lote_animal": 5,
+      "id_producto": 2,
+      "fecha_entrega": "2026-12-09",
+      "cupo_total": 80,
+      "cupo_disponible": 80,
+      "precio_unitario": "30.00",
+      "estado": "ABIERTO",
+      "id_usuario_registro": null,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_lote_animal": 6,
+      "id_producto": 1,
+      "fecha_entrega": "2026-11-06",
+      "cupo_total": 1000,
+      "cupo_disponible": 1000,
+      "precio_unitario": "3.20",
+      "estado": "ABIERTO",
+      "id_usuario_registro": null,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_lote_animal": 7,
+      "id_producto": 2,
+      "fecha_entrega": "2026-11-29",
+      "cupo_total": 40,
+      "cupo_disponible": 40,
+      "precio_unitario": "29.00",
+      "estado": "CERRADO",
+      "id_usuario_registro": null,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    }
+  ],
+  "existencia": [
+    {
+      "id_existencia": 1,
+      "id_producto": 3,
+      "lote_fabricante": "BI-2611",
+      "fecha_vencimiento": "2027-03-09",
+      "cantidad": 60,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 2,
+      "id_producto": 4,
+      "lote_fabricante": "BE-2611",
+      "fecha_vencimiento": "2027-04-08",
+      "cantidad": 80,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 3,
+      "id_producto": 5,
+      "lote_fabricante": "BC-2610",
+      "fecha_vencimiento": "2027-02-07",
+      "cantidad": 25,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 4,
+      "id_producto": 6,
+      "lote_fabricante": "SIN-LOTE",
+      "fecha_vencimiento": null,
+      "cantidad": 120,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 5,
+      "id_producto": 7,
+      "lote_fabricante": "MM-2611",
+      "fecha_vencimiento": "2026-12-24",
+      "cantidad": 40,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 6,
+      "id_producto": 8,
+      "lote_fabricante": "ENR-0425",
+      "fecha_vencimiento": "2026-11-19",
+      "cantidad": 12,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 7,
+      "id_producto": 8,
+      "lote_fabricante": "ENR-0926",
+      "fecha_vencimiento": "2027-05-28",
+      "cantidad": 30,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 8,
+      "id_producto": 9,
+      "lote_fabricante": "OXI-1125",
+      "fecha_vencimiento": "2026-11-29",
+      "cantidad": 15,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 9,
+      "id_producto": 9,
+      "lote_fabricante": "OXI-0826",
+      "fecha_vencimiento": "2027-09-05",
+      "cantidad": 50,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 10,
+      "id_producto": 10,
+      "lote_fabricante": "NC-1126",
+      "fecha_vencimiento": "2026-11-17",
+      "cantidad": 6,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 11,
+      "id_producto": 11,
+      "lote_fabricante": "CB-0525",
+      "fecha_vencimiento": "2026-11-04",
+      "cantidad": 4,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 12,
+      "id_producto": 11,
+      "lote_fabricante": "CB-0526",
+      "fecha_vencimiento": "2027-05-08",
+      "cantidad": 40,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 13,
+      "id_producto": 12,
+      "lote_fabricante": "AD-1125A",
+      "fecha_vencimiento": "2026-11-23",
+      "cantidad": 10,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 14,
+      "id_producto": 12,
+      "lote_fabricante": "AD-1125B",
+      "fecha_vencimiento": "2026-11-24",
+      "cantidad": 5,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    },
+    {
+      "id_existencia": 15,
+      "id_producto": 12,
+      "lote_fabricante": "AD-1127",
+      "fecha_vencimiento": "2027-11-09",
+      "cantidad": 24,
+      "fecha_registro": "2026-11-10T02:06:09.000Z",
+      "fecha_actualizacion": "2026-11-10T02:06:09.000Z"
+    }
+  ],
+  "fechaBase": "2026-11-09"
+}
