@@ -54,5 +54,14 @@ export function crearAuthService({ repos, clienteService, jwtSecreto, jwtExpiraE
     return usuarioPublico(usuario);
   }
 
-  return { login, registrarCliente, verificarToken, perfil, hashearPassword: (p) => bcrypt.hash(p, rondasBcrypt) };
+  async function sesionVigente(token) {
+    const identidad = verificarToken(token);
+    const usuario = await repos.usuarios.buscarPorId(identidad.id);
+    if (!usuario || !usuario.activo) {
+      throw new ErrorAplicacion(401, 'NO_AUTENTICADO', 'La sesión ya no es válida. Inicie sesión nuevamente.');
+    }
+    return usuarioPublico(usuario);
+  }
+
+  return { login, registrarCliente, verificarToken, sesionVigente, perfil, hashearPassword: (p) => bcrypt.hash(p, rondasBcrypt) };
 }

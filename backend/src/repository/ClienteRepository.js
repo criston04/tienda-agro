@@ -9,8 +9,15 @@ const COLUMNAS = `id_cliente, id_usuario, tipo_documento, numero_documento, nomb
  */
 export function crearClienteRepository(ejecutor) {
   return {
-    async buscarPorId(id) {
-      const [filas] = await ejecutor.execute(`SELECT ${COLUMNAS} FROM cliente WHERE id_cliente = ?`, [id]);
+    async buscarPorId(id, { bloquear = false } = {}) {
+      const [filas] = await ejecutor.execute(
+        `SELECT ${COLUMNAS} FROM cliente WHERE id_cliente = ? ${bloquear ? 'FOR SHARE' : ''}`, [id],
+      );
+      return clienteDesdeFila(filas[0]);
+    },
+
+    async buscarPorIdUsuario(idUsuario) {
+      const [filas] = await ejecutor.execute(`SELECT ${COLUMNAS} FROM cliente WHERE id_usuario = ?`, [idUsuario]);
       return clienteDesdeFila(filas[0]);
     },
 

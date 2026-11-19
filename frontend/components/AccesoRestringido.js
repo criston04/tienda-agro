@@ -7,14 +7,14 @@ import { useSesion } from '@/lib/sesion';
  * Muestra el contenido solo a los roles indicados. Es una comodidad de interfaz:
  * la protección real la hace el backend con JWT y roles (RNF01).
  */
-export default function AccesoRestringido({ roles, children }) {
+export default function AccesoRestringido({ roles, children, mensajeIngreso = 'Esta sección es para el personal de la tienda.' }) {
   const sesion = useSesion();
 
   if (!sesion) {
     return (
       <section className="tarjeta angosta">
         <h1>Inicie sesión</h1>
-        <p>Esta sección es para el personal de la tienda.</p>
+        <p>{mensajeIngreso}</p>
         <Link className="boton principal" href="/ingresar/">Ingresar</Link>
       </section>
     );

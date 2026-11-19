@@ -5,10 +5,14 @@ import mysql from 'mysql2/promise';
  * (parámetros "?"), nunca concatenación de texto, para evitar inyección SQL.
  */
 export function crearPool(configDb) {
-  return mysql.createPool({
+  const pool = mysql.createPool({
     ...configDb,
     waitForConnections: true,
     connectionLimit: 10,
     charset: 'utf8mb4',
+    dateStrings: ['DATE'],
+    timezone: '-05:00',
   });
+  pool.on('connection', (conexion) => conexion.query("SET time_zone = '-05:00'"));
+  return pool;
 }

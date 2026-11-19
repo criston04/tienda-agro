@@ -12,6 +12,11 @@ const numero = (valor, porDefecto) => {
   return Number.isFinite(n) && n > 0 ? n : porDefecto;
 };
 
+const entero = (valor, porDefecto) => {
+  const n = numero(valor, porDefecto);
+  return Number.isSafeInteger(n) ? n : porDefecto;
+};
+
 export const config = {
   puerto: numero(process.env.PORT, 4000),
   origenFrontend: process.env.FRONTEND_ORIGIN || 'http://localhost:3000',
@@ -44,4 +49,9 @@ export const config = {
   },
 
   diasVigenciaVerificacion: numero(process.env.DIAS_VIGENCIA_VERIFICACION, 30),
+  negocio: {
+    diasMinimosVencimiento: entero(process.env.DIAS_MINIMOS_VENCIMIENTO, 15),
+    catalogoPorPagina: entero(process.env.CATALOGO_POR_PAGINA, 12),
+    maxLineasPedido: entero(process.env.MAX_LINEAS_PEDIDO, 20),
+  },
 };

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import AccesoRestringido from '@/components/AccesoRestringido';
 import { api } from '@/lib/api';
+import { fechaHora } from '@/lib/formato';
 
 // RF14: métricas del servicio de verificación (vigilancia de RNF02 y de la cuota de json.pe)
 export default function PanelBitacora() {
@@ -55,7 +56,7 @@ function Bitacora({ token }) {
             <tbody>
               {consultas.map((c) => (
                 <tr key={c.id}>
-                  <td className="numero">{new Date(c.fechaHora).toLocaleString('es-PE')}</td>
+                  <td className="numero">{fechaHora(c.fechaHora)}</td>
                   <td>{c.endpoint}</td>
                   <td className="numero">{c.documento}</td>
                   <td className="numero">{c.codigoHttp ?? '—'}</td>

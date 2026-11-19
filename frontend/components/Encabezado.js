@@ -24,8 +24,17 @@ export default function Encabezado() {
           </span>
         </Link>
         <nav aria-label="Principal">
+          <Link href="/catalogo/">Catálogo</Link>
+          <Link href="/lotes/">Lotes</Link>
+          {sesion && <Link href="/pedido/">Mi pedido</Link>}
           {esPersonal(sesion) && <Link href="/panel/clientes/">Clientes</Link>}
-          {sesion?.usuario?.rol === 'ADMIN' && <Link href="/panel/bitacora/">Bitácora</Link>}
+          {sesion?.usuario?.rol === 'ADMIN' && (
+            <>
+              <Link href="/panel/usuarios/">Usuarios</Link>
+              <Link href="/panel/lotes/">Gestionar lotes</Link>
+              <Link href="/panel/bitacora/">Bitácora</Link>
+            </>
+          )}
           {sesion ? (
             <>
               <span className="usuario-actual">{sesion.usuario.nombre}</span>

@@ -15,7 +15,8 @@
     "mock": "node test/mock/mock-json-pe.js",
     "demo": "node scripts/demo.js",
     "consultar": "node scripts/consultar.js",
-    "crear-usuario": "node scripts/crear-usuario.js"
+    "crear-usuario": "node scripts/crear-usuario.js",
+    "test:mysql": "node --test --test-concurrency=1 \"test-mysql/*.test.js\""
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

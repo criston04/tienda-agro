@@ -17,16 +17,16 @@ export function crearAutenticacion(authService) {
     return token;
   };
 
-  const opcional = (req, res, next) => {
+  const opcional = async (req, res, next) => {
     const token = extraerToken(req);
-    if (token) req.usuario = authService.verificarToken(token);
+    if (token) req.usuario = await authService.sesionVigente(token);
     next();
   };
 
-  const requerida = (req, res, next) => {
+  const requerida = async (req, res, next) => {
     const token = extraerToken(req);
     if (!token) throw new ErrorAplicacion(401, 'NO_AUTENTICADO', 'Debe iniciar sesión para continuar.');
-    req.usuario = authService.verificarToken(token);
+    req.usuario = await authService.sesionVigente(token);
     next();
   };
 
