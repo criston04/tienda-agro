@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Ilustración genérica de Tienda Agro</title>
+  <rect width="800" height="600" fill="#e7f1e4"/>
+  <circle cx="400" cy="269" r="142" fill="#f7f5ef"/>
+  <path d="M0 456q200-70 400 0t400 0v144H0Z" fill="#c4d9af"/>
+  <path d="M0 503q200-54 400 0t400 0v97H0Z" fill="#a9c96a"/>
+  <path d="M400 402V255" fill="none" stroke="#22502b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M399 324c-68 1-110-42-111-102 66 0 111 38 111 102Z" fill="#6fa35a"/>
+  <path d="M400 288c0-61 41-106 112-111-2 64-49 111-112 111Z" fill="#2f6b3a"/>
+  <path d="M345 403h110" fill="none" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+  <rect x="242" y="459" width="316" height="61" rx="30" fill="#f7f5ef"/>
+  <text x="400" y="497" fill="#173f2a" font-family="system-ui,sans-serif" font-size="25" text-anchor="middle">Ilustración genérica</text>
+</svg>
