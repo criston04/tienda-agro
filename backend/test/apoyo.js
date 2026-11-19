@@ -1,3 +1,4 @@
+import { comercio, iniciarComercio, hoyEnLima } from './apoyo/comercio.js';
 /**
  * Utilidades de prueba: levantar servidores en un puerto libre y repositorios en memoria
  * que imitan las restricciones de MySQL (UNIQUE, transacción con reversión).
@@ -19,11 +20,14 @@ const duplicado = (campo) => Object.assign(new Error(`Duplicate entry for key '$
   code: 'ER_DUP_ENTRY', sqlMessage: `Duplicate entry for key '${campo}'`,
 });
 
-export function crearReposEnMemoria() {
+export function crearReposEnMemoria({ hoy = hoyEnLima, datos } = {}) {
   const estado = { clientes: [], usuarios: [], consultas: [], siguienteCliente: 1, siguienteUsuario: 1 };
 
+  iniciarComercio(estado, hoy, datos);
   const construir = () => ({
+    ...comercio(estado, hoy),
     clientes: {
+      async buscarPorIdUsuario(id) { return structuredClone(estado.clientes.find(c => c.idUsuario === id) ?? null); },
       async buscarPorId(id) {
         const c = estado.clientes.find((x) => x.id === id);
         return c ? { ...c } : null;
@@ -53,6 +57,12 @@ export function crearReposEnMemoria() {
       },
     },
     usuarios: {
+      async bloquearAdminsActivos() { return estado.usuarios.filter(u => u.activo && u.rol === 'ADMIN').map(u => ({...u})); },
+      async actualizar(id, cambios) { Object.assign(estado.usuarios.find(u => u.id === id), Object.fromEntries(Object.entries(cambios).filter(([,v])=>v!==undefined))); },
+      async listar({ buscar, rol, activo, limite=12, desplazamiento=0 }) {
+        const xs=estado.usuarios.filter(u=>(!buscar||(u.nombre+' '+u.email).toLowerCase().includes(buscar.toLowerCase()))&&(!rol||u.rol===rol)&&(activo===undefined||activo===null||u.activo===activo)).sort((a,b)=>b.id-a.id);
+        return {usuarios:xs.slice(desplazamiento,desplazamiento+limite).map(u=>({...u})),total:xs.length};
+      },
       async buscarPorId(id) {
         const u = estado.usuarios.find((x) => x.id === id);
         return u ? { ...u } : null;
@@ -70,34 +80,30 @@ export function crearReposEnMemoria() {
     },
     consultas: {
       async registrar(entrada) {
-        estado.consultas.push({ ...entrada, id: estado.consultas.length + 1 });
+        estado.consultas.push({ ...entrada, fechaHora: new Date(), id: estado.consultas.length + 1 });
       },
       async listarRecientes(limite) {
         return estado.consultas.slice(-limite).reverse();
       },
       async resumen() {
         const exitosas = estado.consultas.filter((c) => c.exito);
-        return { total: estado.consultas.length, exitosas: exitosas.length, promedioMs: null, maximoMs: null };
+        return { total: estado.consultas.length, exitosas: exitosas.length, promedioMs: exitosas.length ? exitosas.reduce((s,c)=>s+(c.duracionMs??0),0)/exitosas.length : null, maximoMs: exitosas.length ? Math.max(...exitosas.map(c=>c.duracionMs??0)) : null };
       },
     },
   });
 
+  let turno = Promise.resolve();
   return {
-    estado,
-    ...construir(),
-    // Simula una transacción: si el trabajo falla, se restaura el estado anterior
+    estado, ...construir(),
     async transaccion(trabajo) {
-      const copia = structuredClone({ clientes: estado.clientes, usuarios: estado.usuarios });
-      const contadores = { c: estado.siguienteCliente, u: estado.siguienteUsuario };
-      try {
-        return await trabajo(construir());
-      } catch (err) {
-        estado.clientes = copia.clientes;
-        estado.usuarios = copia.usuarios;
-        estado.siguienteCliente = contadores.c;
-        estado.siguienteUsuario = contadores.u;
-        throw err;
-      }
+      const anterior = turno;
+      let liberar;
+      turno = new Promise(resolve => { liberar = resolve; });
+      await anterior;
+      const copia = structuredClone(estado);
+      try { return await trabajo(construir()); }
+      catch (err) { Object.assign(estado, copia); throw err; }
+      finally { liberar(); }
     },
   };
 }

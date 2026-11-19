@@ -21,3 +21,7 @@ export function usuarioDesdeFila(fila) {
 export function usuarioPublico(usuario) {
   return { id: usuario.id, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol };
 }
+
+export function usuarioAdministrable(usuario) {
+  return { ...usuarioPublico(usuario), activo: usuario.activo, fechaRegistro: usuario.fechaRegistro };
+}

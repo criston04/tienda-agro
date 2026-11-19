@@ -8,6 +8,16 @@ import { crearAuthService } from './service/AuthService.js';
 import { crearAuthController } from './controller/AuthController.js';
 import { crearClienteController } from './controller/ClienteController.js';
 import { crearConsultaDocumentoController } from './controller/ConsultaDocumentoController.js';
+import { crearProductoService } from './service/ProductoService.js';
+import { crearUsuarioService } from './service/UsuarioService.js';
+import { crearLoteService } from './service/LoteService.js';
+import { crearInventarioService } from './service/InventarioService.js';
+import { crearPedidoService } from './service/PedidoService.js';
+import { crearCategoriaController } from './controller/CategoriaController.js';
+import { crearProductoController } from './controller/ProductoController.js';
+import { crearUsuarioController } from './controller/UsuarioController.js';
+import { crearLoteAnimalController } from './controller/LoteAnimalController.js';
+import { crearPedidoController } from './controller/PedidoController.js';
 
 /**
  * Ensambla las capas: controller -> service -> repository.
@@ -26,11 +36,20 @@ export function crearServicios({ config, repos, fetchImpl, rondasBcrypt }) {
   const authService = crearAuthService({
     repos, clienteService, jwtSecreto: config.jwt.secreto, jwtExpiraEn: config.jwt.expiraEn, rondasBcrypt,
   });
-  return { consultaService, clienteService, authService };
+  const { diasMinimosVencimiento } = config.negocio ?? {};
+  const productoService = crearProductoService({ repos, diasMinimosVencimiento });
+  const usuarioService = crearUsuarioService({ repos, rondasBcrypt });
+  const loteService = crearLoteService({ repos });
+  const inventarioService = crearInventarioService({ diasMinimosVencimiento });
+  const pedidoService = crearPedidoService({ repos, inventarioService, diasMinimosVencimiento });
+  return { consultaService, clienteService, authService, productoService, usuarioService, loteService,
+    inventarioService, pedidoService };
 }
 
 export function crearApp({ config, repos, fetchImpl, rondasBcrypt }) {
-  const { consultaService, clienteService, authService } = crearServicios({ config, repos, fetchImpl, rondasBcrypt });
+  const { consultaService, clienteService, authService, productoService, usuarioService, loteService, pedidoService }
+    = crearServicios({ config, repos, fetchImpl, rondasBcrypt });
+  const { catalogoPorPagina, maxLineasPedido } = config.negocio ?? {};
   const auth = crearAutenticacion(authService);
 
   const app = express();
@@ -45,6 +64,11 @@ export function crearApp({ config, repos, fetchImpl, rondasBcrypt }) {
     consultaService, auth, limites: config.limites, repoConsultas: repos.consultas,
   }));
   app.use('/api/clientes', crearClienteController({ clienteService, auth }));
+  app.use('/api/categorias', crearCategoriaController({ productoService }));
+  app.use('/api/productos', crearProductoController({ productoService, catalogoPorPagina }));
+  app.use('/api/usuarios', crearUsuarioController({ usuarioService, auth }));
+  app.use('/api/lotes', crearLoteAnimalController({ loteService, auth }));
+  app.use('/api/pedidos', crearPedidoController({ pedidoService, auth, maxLineas: maxLineasPedido }));
 
   app.use(rutaNoEncontrada);
   app.use(manejadorErrores);

@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { borrarBorrador } from './pedido.js';
 
 /**
  * Sesión del usuario en sessionStorage: se borra al cerrar la pestaña, lo que reduce la
@@ -20,7 +21,7 @@ function expirado(token) {
   }
 }
 
-function leer() {
+export function leerSesion() {
   let crudo = null;
   try {
     crudo = window.sessionStorage.getItem(CLAVE);
@@ -60,6 +61,16 @@ export function guardarSesion({ token, usuario }) {
 
 export function cerrarSesion() {
   try {
+    // Leer el ID incluso si la sesión ya expiró.
+    const crudo = window.sessionStorage.getItem(CLAVE);
+    if (crudo) {
+      try {
+        const id = JSON.parse(crudo)?.usuario?.id;
+        if (id != null) borrarBorrador(id);
+      } catch {
+        // La sesión dañada también debe eliminarse.
+      }
+    }
     window.sessionStorage.removeItem(CLAVE);
   } catch {
     // nada que borrar
@@ -69,7 +80,7 @@ export function cerrarSesion() {
 
 // Devuelve { token, usuario } o null. En el servidor (exportación estática) siempre es null.
 export function useSesion() {
-  return useSyncExternalStore(suscribir, leer, () => null);
+  return useSyncExternalStore(suscribir, leerSesion, () => null);
 }
 
 export const esPersonal = (sesion) => ['VENDEDOR', 'ADMIN'].includes(sesion?.usuario?.rol);

@@ -18,7 +18,7 @@ export default function Registro() {
     return (
       <section className="tarjeta angosta">
         <h1>¡Cuenta creada!</h1>
-        <p>Bienvenido(a), <strong>{registrado.nombreORazonSocial}</strong>.</p>
+        <p>Bienvenido(a), <strong>{registrado.nombreORazonSocial}</strong>{/[.!?…]$/.test(registrado.nombreORazonSocial.trimEnd()) ? '' : '.'}</p>
         {registrado.origenDatos === 'MANUAL' && (
           <p className="aviso advertencia">
             No pudimos verificar su documento en este momento. La tienda lo confirmará antes de su

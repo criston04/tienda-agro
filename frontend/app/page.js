@@ -14,6 +14,7 @@ export default function Inicio() {
           Insumos, fármacos veterinarios y lotes de pollitos BB y conejos de recría para productores
           y criadores de la región.
         </p>
+        <Link className="boton principal" href="/catalogo/">Ver catálogo</Link>
       </section>
 
       {sesion ? (
@@ -22,10 +23,7 @@ export default function Inicio() {
           {esPersonal(sesion) ? (
             <Link className="boton principal" href="/panel/clientes/">Ir a la gestión de clientes</Link>
           ) : (
-            <p>
-              Su cuenta está activa. El catálogo y la reserva de lotes estarán disponibles en la
-              siguiente versión del sistema.
-            </p>
+            <Link className="boton secundario" href="/lotes/">Ver lotes de animales</Link>
           )}
         </section>
       ) : (
