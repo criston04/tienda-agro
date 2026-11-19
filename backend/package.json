@@ -1,0 +1,26 @@
+{
+  "name": "tienda-agro-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API REST del Sistema web para una tienda agropecuaria (Tu Tienda Agropecuaria de Confianza) - UNAS, Construcción de Software",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "mock": "node test/mock/mock-json-pe.js",
+    "demo": "node scripts/demo.js",
+    "consultar": "node scripts/consultar.js",
+    "crear-usuario": "node scripts/crear-usuario.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.0"
+  }
+}
