@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Sistema web para una tienda agropecuaria ("Tu Tienda Agropecuaria de Confianza")
--- Esquema de los sprints 1 a 3 (MySQL 8.0.16+).
+-- Esquema de los sprints 1 a 5 (MySQL 8.0.19+: alias de fila en INSERT ... AS nueva ON DUPLICATE KEY UPDATE).
 -- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS tienda_agro

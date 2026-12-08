@@ -128,6 +128,8 @@ main.principal { flex: 1; padding-top: 28px; padding-bottom: 48px; }
 .tabla th { background: #fbfaf6; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--texto-suave); white-space: nowrap; }
 .tabla tbody tr:last-child td { border-bottom: 0; }
 .tabla .numero { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Códigos de lote y de pedido (SIN-LOTE, BC-2610, PED-000005): no se parten en el guion */
+.tabla .codigo { white-space: nowrap; }
 .tabla .detalle { color: var(--texto-suave); font-size: 0.85rem; min-width: 220px; }
 .tabla small.secundario { display: block; color: var(--texto-suave); }
 .etiqueta-doc { font-size: 0.72rem; font-weight: 700; color: var(--tierra); }
@@ -182,14 +184,145 @@ main.principal { flex: 1; padding-top: 28px; padding-bottom: 48px; }
 .historial-pedido { margin-top: 20px; }
 .historial-pedido ul { padding-inline-start: 20px; }
 .lista-clientes { list-style: none; padding: 0; }
+
+/* Seguimiento de pedidos (P12, P13): estados RN08 con la paleta de la directriz §6 */
+.insignia.estado-pendiente { background: var(--alerta-suave); color: var(--alerta); }
+.insignia.estado-confirmado { background: #e3eef4; color: #2c6e8f; }
+.insignia.estado-en-despacho { background: #f3e9df; color: var(--tierra); }
+.insignia.estado-entregado { background: var(--verde-suave); color: var(--verde-oscuro); }
+.insignia.estado-cancelado { background: #ecebe6; color: var(--texto-suave); text-decoration: line-through; }
+.titulo-seccion .insignia { font-size: 0.9rem; padding: 4px 12px; }
+.datos-pedido { display: grid; gap: 12px 20px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 0 0 12px; }
+.datos-pedido dt { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--texto-suave); }
+.datos-pedido dd { margin: 0; }
+.datos-pedido small.secundario { display: block; color: var(--texto-suave); }
+.acciones-pedido .formulario-accion { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--borde); }
+.acciones-pedido .aviso { margin-top: 16px; }
+.descarte-borrador { margin-top: 12px; }
+
+/* Página 404 propia */
+.no-encontrada { text-align: center; margin-top: 24px; }
+.no-encontrada .acciones { justify-content: center; }
+.codigo-error { font-size: 3.5rem; font-weight: 800; line-height: 1; color: var(--verde); margin-bottom: 12px; letter-spacing: 0.04em; }
+.boton.peligro { background: var(--superficie); color: var(--error); border-color: var(--error); }
+.boton.peligro:hover:not(:disabled) { background: var(--error-suave); }
+.formulario-accion button[type=submit].peligro { background: var(--error); color: #fff; }
+.aviso ul { margin: 6px 0 0; padding-inline-start: 20px; }
+.aviso > p:last-child { margin-bottom: 0; }
+.celda-accion { text-align: right; }
 .lista-clientes li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--borde); }
+
+/* Menú «Panel» del personal en el encabezado (RNF07: la barra no crece con cada módulo) */
+.menu-panel { position: relative; }
+.menu-panel summary { list-style: none; cursor: pointer; color: #fff; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.menu-panel summary::-webkit-details-marker { display: none; }
+.menu-panel summary::after { content: '▾'; font-size: 0.8em; }
+.menu-panel[open] summary::after { content: '▴'; }
+.menu-panel summary.actual { text-decoration: underline; text-underline-offset: 4px; }
+.menu-panel-lista {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 210px; display: flex; flex-direction: column;
+  background: var(--verde-oscuro); border-radius: 8px; box-shadow: var(--sombra); padding: 6px 0;
+}
+.encabezado .menu-panel-lista a { padding: 9px 16px; }
+.encabezado .menu-panel-lista a:hover, .encabezado .menu-panel-lista a[aria-current=page] { background: var(--verde); text-decoration: none; }
+.encabezado .menu-panel-lista a[aria-current=page] { font-weight: 700; }
+
+.accesos-panel { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.accesos-panel a { display: block; height: 100%; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 8px; text-decoration: none; color: var(--texto); }
+.accesos-panel a:hover { border-color: var(--verde); background: var(--verde-suave); }
+.accesos-panel strong { display: block; color: var(--verde-oscuro); }
+.accesos-panel span { font-size: 0.875rem; color: var(--texto-suave); }
+
+/* Inventario (P14), catálogo (P15) y métricas (P16) */
+.pestanas { display: flex; gap: 4px; border-bottom: 2px solid var(--borde); margin: 0 0 16px; overflow-x: auto; }
+.pestanas button {
+  background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 10px 16px; min-height: 44px;
+  font: inherit; font-weight: 600; color: var(--texto-suave); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+}
+.pestanas button.activa { color: var(--verde-oscuro); border-bottom-color: var(--verde); }
+.pestanas button:hover { color: var(--verde); }
+.contador { background: var(--error); color: #fff; border-radius: 999px; font-size: 0.75rem; padding: 0 7px; line-height: 1.5; }
+
+.casilla { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+.casilla input { width: 20px; height: 20px; accent-color: var(--verde); }
+.campo textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 8px; background: #fff;
+  font: inherit; color: inherit; resize: vertical;
+}
+.campo textarea:focus { border-color: var(--verde); outline: 2px solid var(--verde-suave); }
+.campo.con-error textarea { border-color: var(--error); }
+
+/* HU011, RN03: filas vencidas o por vencer resaltadas con una franja */
+.tabla tr.nivel-vencido td:first-child { box-shadow: inset 4px 0 0 var(--error); }
+.tabla tr.nivel-por-vencer td:first-child { box-shadow: inset 4px 0 0 #e0a800; }
+.tabla small.secundario .insignia { margin-right: 4px; }
+.tabla .positivo { color: var(--verde-oscuro); font-weight: 600; }
+.tabla .negativo { color: var(--error); font-weight: 600; }
+.insignia.movimiento-entrada { background: var(--verde-suave); color: var(--verde-oscuro); }
+.insignia.movimiento-salida { background: #e3eef4; color: #2c6e8f; }
+.insignia.movimiento-ajuste { background: var(--alerta-suave); color: var(--alerta); }
+.insignia.movimiento-devolucion { background: #f3e9df; color: var(--tierra); }
+.aviso .boton { margin-left: 4px; }
+.filtro-en-linea { min-width: 220px; }
+
+.editor-ficha { border: 1px solid var(--borde) !important; border-radius: var(--radio); padding: 14px 16px 16px !important; }
+.editor-ficha legend { padding: 0 6px !important; }
+.filas-ficha { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.fila-ficha { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; align-items: end; padding-bottom: 12px; border-bottom: 1px dashed var(--borde); }
+.fila-ficha .acciones { margin-top: 0; flex-wrap: nowrap; }
+
+.periodo { font-size: 1.05rem; color: var(--texto-suave); margin-top: 4px; }
+.grafico-barras { display: flex; align-items: stretch; gap: 3px; height: 240px; padding-top: 8px; }
+.columna-barra { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.pista-vertical { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; border-bottom: 1px solid var(--borde); }
+.valor-barra { font-size: 0.7rem; color: var(--verde-oscuro); font-weight: 600; white-space: nowrap; margin-bottom: 2px; }
+@media (min-width: 641px) {
+  .tabla .celda-accion .acciones { flex-wrap: nowrap; justify-content: flex-end; }
+}
+.barra-metrica { display: block; background: var(--verde); border-radius: 4px; height: 100%; }
+.barra-metrica.vertical { width: 100%; max-width: 36px; border-radius: 4px 4px 0 0; }
+.barra-metrica.critica { background: var(--error); }
+.columna-barra .eje { font-size: 0.7rem; color: var(--texto-suave); height: 20px; line-height: 20px; white-space: nowrap; }
+.grafico-barras + .datos-grafico { margin-top: 12px; }
+.datos-grafico summary { cursor: pointer; color: var(--verde); font-weight: 600; margin-bottom: 10px; }
+.pista-barra { display: block; height: 10px; background: #ecebe6; border-radius: 999px; overflow: hidden; }
+.lista-barras { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.lista-barras-texto { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.925rem; margin-bottom: 4px; }
+/* El nombre se ajusta en varias líneas; la cifra queda siempre a la derecha, en la primera línea. */
+.lista-barras-texto > span:first-child { flex: 1 1 auto; min-width: 0; }
+.lista-barras-texto > .numero { flex: none; text-align: right; }
+.lista-barras .numero, .lista-simple .numero { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lista-simple { list-style: none; margin: 0 0 16px; padding: 0; }
+.lista-simple li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 8px 0; border-bottom: 1px solid var(--borde); font-size: 0.925rem; }
+h3 { font-size: 1rem; margin: 12px 0 8px; }
 
 @media (max-width: 640px) {
   .rejilla-productos, .detalle-producto, .dos-columnas { grid-template-columns: minmax(0, 1fr); }
+  .menu-panel { width: 100%; }
+  .menu-panel-lista { position: static; margin-top: 6px; box-shadow: none; }
+  .fila-ficha { grid-template-columns: minmax(0, 1fr); }
+  .grafico-barras { gap: 1px; height: 180px; }
+  .filtro-en-linea { min-width: 0; width: 100%; }
   .filtros .campo { flex-basis: 100%; }
   .encabezado-fila { padding-top: 12px; padding-bottom: 12px; }
   .acciones .boton { white-space: normal; }
+  /* RNF07: en pantallas angostas cada pedido se lee como una ficha, sin desplazamiento lateral. */
+  .tabla-apilable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabla-apilable, .tabla-apilable tbody, .tabla-apilable tr, .tabla-apilable td { display: block; width: 100%; }
+  .tabla-apilable tr { padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+  .tabla-apilable tbody tr:last-child { border-bottom: 0; }
+  .tabla-apilable td { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border: 0; white-space: normal; text-align: right; }
+  .tabla-apilable td[data-etiqueta]::before { content: attr(data-etiqueta); font-weight: 600; color: var(--texto-suave); text-align: left; }
+  .tabla-apilable .celda-accion { flex-direction: column; align-items: flex-end; padding-top: 8px; }
+  .tabla-apilable .celda-accion .acciones { justify-content: flex-end; }
+  .tabla-apilable td > .celda-valor { min-width: 0; text-align: right; }
+  .tabla-apilable td.detalle { min-width: 0; }
+  .tabla-apilable .error-campo { text-align: right; }
+  /* Mi pedido: la cantidad editable conserva su etiqueta propia y ocupa todo el ancho de la ficha. */
+  .tabla-pedido.tabla-apilable td:not([data-etiqueta]) > .celda-valor { width: 100%; text-align: left; }
+  .tabla-pedido.tabla-apilable .campo { max-width: none; }
 }
+.tabla-apilable td > .celda-valor > small.secundario { display: block; }
 
 @media (max-width: 560px) {
   .portada h1 { font-size: 1.6rem; }

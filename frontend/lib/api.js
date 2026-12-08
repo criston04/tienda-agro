@@ -1,11 +1,16 @@
 'use client';
 
+import { resolverBaseApi } from './direccionApi';
 import { cerrarSesion } from './sesion';
 
 /**
  * Cliente HTTP de la SPA. Solo habla con la API Express de la tienda; nunca con json.pe.
+ * La dirección se resuelve en el navegador (lib/direccionApi.js): /api detrás de Apache y
+ * http://<equipo>:4000/api cuando la interfaz se sirve en el puerto 3000 (desarrollo, npm run demo).
  */
-const BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api').replace(/\/$/, '');
+function baseApi() {
+  return resolverBaseApi(process.env.NEXT_PUBLIC_API_URL, typeof window === 'undefined' ? null : window.location);
+}
 
 export class ErrorApi extends Error {
   constructor(status, tipo, mensaje, extra = {}) {
@@ -20,7 +25,7 @@ export class ErrorApi extends Error {
 export async function api(ruta, { metodo = 'GET', cuerpo, token } = {}) {
   let respuesta;
   try {
-    respuesta = await fetch(`${BASE}${ruta}`, {
+    respuesta = await fetch(`${baseApi()}${ruta}`, {
       method: metodo,
       headers: {
         Accept: 'application/json',

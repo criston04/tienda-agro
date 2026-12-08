@@ -31,10 +31,12 @@ function Bitacora({ token }) {
   return (
     <>
       <h1>Bitácora de verificaciones</h1>
-      <p className="subtitulo">Últimas 24 horas. Meta RNF02: respuesta promedio menor a 2 500 ms.</p>
+      <p className="subtitulo">Últimas 24 horas. Meta RNF02: respuesta promedio menor a 2 500 ms.
+        «Exitosas» cuenta solo las consultas que devolvieron datos: un documento no encontrado o un servicio caído
+        figuran como no exitosas (el detalle de cada una está en la tabla).</p>
       <div className="indicadores">
         <Indicador titulo="Consultas" valor={resumen.total} />
-        <Indicador titulo="Exitosas" valor={tasa === null ? '—' : `${tasa} %`} />
+        <Indicador titulo="Exitosas (con datos)" valor={tasa === null ? '—' : `${tasa} %`} />
         <Indicador
           titulo="Tiempo promedio" valor={resumen.promedioMs === null ? '—' : `${resumen.promedioMs} ms`}
           alerta={resumen.promedioMs !== null && resumen.promedioMs >= 2500}
@@ -45,8 +47,8 @@ function Bitacora({ token }) {
       {consultas.length === 0 ? (
         <p className="vacio">Todavía no hay consultas registradas.</p>
       ) : (
-        <div className="tabla-envoltura">
-          <table className="tabla">
+        <div className="tabla-envoltura" tabIndex={0} role="region" aria-label="Consultas recientes">
+          <table className="tabla tabla-apilable">
             <thead>
               <tr>
                 <th>Fecha y hora</th><th>Endpoint</th><th>Documento</th><th>HTTP</th>
@@ -56,15 +58,15 @@ function Bitacora({ token }) {
             <tbody>
               {consultas.map((c) => (
                 <tr key={c.id}>
-                  <td className="numero">{fechaHora(c.fechaHora)}</td>
-                  <td>{c.endpoint}</td>
-                  <td className="numero">{c.documento}</td>
-                  <td className="numero">{c.codigoHttp ?? '—'}</td>
-                  <td>
+                  <td data-etiqueta="Fecha y hora" className="numero">{fechaHora(c.fechaHora)}</td>
+                  <td data-etiqueta="Endpoint">{c.endpoint}</td>
+                  <td data-etiqueta="Documento" className="numero">{c.documento}</td>
+                  <td data-etiqueta="HTTP" className="numero">{c.codigoHttp ?? '—'}</td>
+                  <td data-etiqueta="Resultado">
                     <span className={`insignia ${c.exito ? 'ok' : 'alerta'}`}>{c.exito ? 'Éxito' : c.tipoError}</span>
                   </td>
-                  <td className="numero">{c.duracionMs ?? '—'} ms</td>
-                  <td className="detalle">{c.mensaje}</td>
+                  <td data-etiqueta="Duración" className="numero">{c.duracionMs ?? '—'} ms</td>
+                  <td data-etiqueta="Detalle" className="detalle">{c.mensaje}</td>
                 </tr>
               ))}
             </tbody>

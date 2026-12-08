@@ -138,7 +138,7 @@ function Usuarios({ sesion }) {
         <>
           {datos.usuarios.length === 0 ? <p className="vacio">No hay cuentas para estos filtros.</p> : (
             <div className="tabla-envoltura" tabIndex={0} role="region" aria-label="Cuentas de usuario">
-              <table className="tabla">
+              <table className="tabla tabla-apilable">
                 <thead><tr><th>Cuenta</th><th>Rol</th><th>Estado</th><th>Registro</th><th>Acciones</th></tr></thead>
                 <tbody>
                   {datos.usuarios.map((usuario) => {
@@ -146,11 +146,11 @@ function Usuarios({ sesion }) {
                     const errorUsuario = errorFila?.id === usuario.id ? errorFila.error : null;
                     return (
                       <tr key={usuario.id}>
-                        <td>{usuario.nombre}<small className="secundario">{usuario.email}</small></td>
-                        <td>{ROLES[usuario.rol]}</td>
-                        <td><span className={`insignia ${usuario.activo ? 'ok' : 'aviso-suave'}`}>{usuario.activo ? 'Activa' : 'Inactiva'}</span></td>
-                        <td className="numero">{fechaHora(usuario.fechaRegistro)}</td>
-                        <td>
+                        <td data-etiqueta="Cuenta"><div className="celda-valor">{usuario.nombre}<small className="secundario">{usuario.email}</small></div></td>
+                        <td data-etiqueta="Rol">{ROLES[usuario.rol]}</td>
+                        <td data-etiqueta="Estado"><span className={`insignia ${usuario.activo ? 'ok' : 'aviso-suave'}`}>{usuario.activo ? 'Activa' : 'Inactiva'}</span></td>
+                        <td data-etiqueta="Registro" className="numero">{fechaHora(usuario.fechaRegistro)}</td>
+                        <td className="celda-accion">
                           <div className="acciones">
                             {usuario.rol !== 'CLIENTE' && (
                               <button type="button" className="boton pequeno secundario" disabled={ocupado}
