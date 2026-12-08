@@ -1,14 +1,8 @@
 import { before, after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import bcrypt from 'bcryptjs';
-import { prepararBase } from './entorno.js';
-import { crearRepositorios } from '../src/repository/index.js';
-import { crearApp } from '../src/app.js';
-import { levantar } from '../test/apoyo.js';
-import { crearMockJsonPe } from '../test/mock/mock-json-pe.js';
+import { levantarApi } from './entorno.js';
 
-let pool, api, mock, token, cliente, adminId;
+let pool, api, token, cliente, adminId, cerrarEntorno;
 const llamar = async (method, ruta, body, t = token) => {
   const r = await fetch(api.url + '/api' + ruta, {method,
     headers: {'Content-Type':'application/json', ...(t ? {Authorization:`Bearer ${t}`} : {})},
@@ -21,19 +15,10 @@ const confirmar = p => llamar('POST',`/pedidos/${p.id}/confirmar`);
 const fila = async (sql,args=[]) => (await pool.query(sql,args))[0][0];
 
 before(async () => {
-  pool = await prepararBase();
-  mock = await levantar(crearMockJsonPe({demoraMs:1000}).servidor);
-  const repos = crearRepositorios(pool);
-  adminId = await repos.usuarios.crear({nombre:'Administrador de prueba',email:'admin@prueba.invalid',
-    passwordHash:await bcrypt.hash('Pruebas2026',4),rol:'ADMIN'});
-  const config = {origenFrontend:'http://localhost:3000',jsonPe:{baseUrl:mock.url+'/api',token:'token-de-prueba',timeoutMs:300,cacheMinutos:10},
-    jwt:{secreto:'secreto-exclusivo-de-pruebas-mysql-2026',expiraEn:'1h'},limites:{consultasAnonimasPorMinuto:100,consultasPersonalPorMinuto:100,loginPorMinuto:100},
-    diasVigenciaVerificacion:30,negocio:{maxLineasPedido:20}};
-  api = await levantar(createServer(crearApp({config,repos,rondasBcrypt:4})));
-  token = bien(await llamar('POST','/auth/login',{email:'admin@prueba.invalid',password:'Pruebas2026'},null)).token;
+  ({pool, api, adminId, token, cerrar: cerrarEntorno} = await levantarApi());
   cliente = bien(await llamar('POST','/clientes',{tipoDocumento:'DNI',numeroDocumento:'12345678',direccion:'Caserío de prueba sin datos reales',rubroPecuario:'AVICULTURA'}),201).cliente.id;
 });
-after(async()=>{await api?.cerrar();await mock?.cerrar();await pool?.end();});
+after(async()=>{await cerrarEntorno?.();});
 
 test('T12: 12 tablas reales, zona Lima y búsqueda sin tildes',async()=>{
   assert.equal(Number((await fila('SELECT COUNT(*) n FROM information_schema.tables WHERE table_schema=DATABASE()')).n),12);
