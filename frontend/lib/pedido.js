@@ -70,6 +70,19 @@ export function borradorDesdePedido(pedido) {
   };
 }
 
+// Venta de mostrador rechazada (p. ej. RN09): el borrador queda ligado a un pedido PENDIENTE y a su
+// cliente. «Otro cliente» conserva las líneas para un pedido nuevo; el PENDIENTE anterior no reserva
+// cupos ni stock y sigue en la bandeja.
+export function borradorParaOtroCliente(borrador) {
+  return { idPedido: null, idCliente: null, lineas: borrador.lineas.map(datosLinea) };
+}
+
+export function mensajeDescarte(codigoPendiente) {
+  return codigoPendiente
+    ? `Borrador descartado. El pedido ${codigoPendiente} sigue pendiente en la bandeja; no reserva cupos ni descuenta stock.`
+    : 'Borrador descartado.';
+}
+
 export function cuerpoPedido(borrador, esPersonal) {
   return {
     ...(esPersonal && borrador.idPedido === null ? { idCliente: borrador.idCliente } : {}),
