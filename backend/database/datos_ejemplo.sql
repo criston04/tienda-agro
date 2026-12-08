@@ -16,9 +16,10 @@
 -- informa el usuario; el esquema admite NULL en lote_animal.id_usuario_registro (sin otra
 -- restricción) y en las ENTRADA (chk_movimiento_usuario lo exige en SALIDA, DEVOLUCION y AJUSTE).
 --
--- Fotos (HU003): imagen_url es una ruta relativa del frontend. Los archivos van en
--- frontend/public/img/productos/ (propuesta del Sprint 2: fotos propias o de licencia libre);
--- si una foto falta, la tarjeta muestra la imagen genérica.
+-- Imágenes (HU003): imagen_url es una ruta relativa del frontend. Apuntan a ilustraciones
+-- REFERENCIALES en SVG (frontend/public/img/productos/, no son fotografías del producto real);
+-- la tienda puede reemplazarlas por fotos propias desde «Catálogo (admin)». Si una imagen falta,
+-- la tarjeta muestra la ilustración genérica.
 --
 -- Nombres y precios (en soles) verosímiles para una tienda de Tingo María (selva alta).
 -- Son DATOS DE EJEMPLO: las dosis son referenciales y no reemplazan la indicación del médico
@@ -43,40 +44,40 @@ INSERT INTO categoria (id_categoria, nombre, descripcion, tipo_control, orden) V
 INSERT INTO producto (id_producto, id_categoria, nombre, descripcion, imagen_url, precio_unitario, unidad_medida, cantidad_minima_pedido, stock_minimo) VALUES
   (1, 1, 'Pollito BB Cobb 500',
       'Pollito de un día de la línea de carne Cobb 500, entregado en caja térmica el día de la eclosión. Se reserva por lote.',
-      '/img/productos/pollito-bb-cobb-500.jpg', 3.20, 'unidad', 25, 0),
+      '/img/productos/pollito-bb-cobb-500.svg', 3.20, 'unidad', 25, 0),
   (2, 1, 'Conejo de recría Nueva Zelanda',
       'Gazapo destetado de raza Nueva Zelanda blanco, de 35 a 45 días de edad. Se reserva por camada.',
-      '/img/productos/conejo-nueva-zelanda.jpg', 28.00, 'unidad', 1, 0),
+      '/img/productos/conejo-nueva-zelanda.svg', 28.00, 'unidad', 1, 0),
   (3, 2, 'Alimento balanceado de inicio para pollos',
       'Alimento en migaja para pollos de carne de 1 a 21 días.',
-      '/img/productos/balanceado-inicio-pollos.jpg', 118.00, 'saco de 40 kg', 1, 20),
+      '/img/productos/balanceado-inicio-pollos.svg', 118.00, 'saco de 40 kg', 1, 20),
   (4, 2, 'Alimento balanceado de engorde para pollos',
       'Alimento peletizado para pollos de carne desde el día 22 hasta la saca.',
-      '/img/productos/balanceado-engorde-pollos.jpg', 132.00, 'saco de 50 kg', 1, 20),
+      '/img/productos/balanceado-engorde-pollos.svg', 132.00, 'saco de 50 kg', 1, 20),
   (5, 2, 'Alimento balanceado para conejos de recría',
       'Alimento peletizado con fibra para conejos en recría y engorde.',
-      '/img/productos/balanceado-conejos.jpg', 105.00, 'saco de 40 kg', 1, 30),
+      '/img/productos/balanceado-conejos.svg', 105.00, 'saco de 40 kg', 1, 30),
   (6, 3, 'Maíz amarillo duro entero',
       'Maíz amarillo duro seco y limpio, grano entero.',
-      '/img/productos/maiz-amarillo-entero.jpg', 78.00, 'saco de 50 kg', 1, 30),
+      '/img/productos/maiz-amarillo-entero.svg', 78.00, 'saco de 50 kg', 1, 30),
   (7, 3, 'Maíz amarillo duro molido',
       'Maíz amarillo duro molido, listo para mezclar en la ración.',
-      '/img/productos/maiz-amarillo-molido.jpg', 84.00, 'saco de 50 kg', 1, 15),
+      '/img/productos/maiz-amarillo-molido.svg', 84.00, 'saco de 50 kg', 1, 15),
   (8, 4, 'Enrofloxacina 10 % solución oral',
       'Antibiótico de amplio espectro para administrar en el agua de bebida.',
-      '/img/productos/enrofloxacina-10.jpg', 24.00, 'frasco de 100 ml', 1, 10),
+      '/img/productos/enrofloxacina-10.svg', 24.00, 'frasco de 100 ml', 1, 10),
   (9, 4, 'Oxitetraciclina 20 % polvo soluble',
       'Antibiótico en polvo soluble para el agua de bebida.',
-      '/img/productos/oxitetraciclina-20.jpg', 9.50, 'sobre de 100 g', 1, 20),
+      '/img/productos/oxitetraciclina-20.svg', 9.50, 'sobre de 100 g', 1, 20),
   (10, 4, 'Vacuna Newcastle cepa La Sota',
       'Vacuna viva liofilizada contra la enfermedad de Newcastle. Requiere cadena de frío.',
-      '/img/productos/vacuna-newcastle.jpg', 32.00, 'frasco de 1000 dosis', 1, 5),
+      '/img/productos/vacuna-newcastle.svg', 32.00, 'frasco de 1000 dosis', 1, 5),
   (11, 5, 'Complejo B con electrolitos polvo soluble',
       'Vitaminas del complejo B y electrolitos para la recepción de pollitos y periodos de estrés por calor.',
-      '/img/productos/complejo-b-electrolitos.jpg', 8.00, 'sobre de 100 g', 1, 20),
+      '/img/productos/complejo-b-electrolitos.svg', 8.00, 'sobre de 100 g', 1, 20),
   (12, 5, 'Vitaminas AD3E solución oral',
       'Vitaminas A, D3 y E para el agua de bebida en etapas de crecimiento.',
-      '/img/productos/vitaminas-ad3e.jpg', 18.50, 'frasco de 100 ml', 1, 10);
+      '/img/productos/vitaminas-ad3e.svg', 18.50, 'frasco de 100 ml', 1, 10);
 
 -- -----------------------------------------------------------------------------
 -- Fichas técnicas (RF05; HU004: aporte proteico, especie de destino y presentación;

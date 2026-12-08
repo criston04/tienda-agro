@@ -1,0 +1,11 @@
+# Secretos y datos locales del despliegue: nunca al repositorio
+.env.produccion
+registros/
+respaldos/
+mysql-datos/
+# Demostracion (demo.ps1): entorno con claves generadas, registros y base propia
+.env.demo
+registros-demo/
+mysql-demo/
+# La plantilla SI se versiona (el .gitignore de la raiz excluye .env.*)
+!.env.produccion.example

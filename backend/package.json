@@ -16,6 +16,7 @@
     "demo": "node scripts/demo.js",
     "consultar": "node scripts/consultar.js",
     "crear-usuario": "node scripts/crear-usuario.js",
+    "cuentas-demo": "node scripts/cuentas-demo.js --demo",
     "test:mysql": "node --test --test-concurrency=1 \"test-mysql/*.test.js\""
   },
   "dependencies": {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Saco de alimento balanceado de engorde para pollos (ilustración referencial)</title>
+  <rect width="800" height="600" fill="#e7f1e4"/>
+  <circle cx="400" cy="262" r="168" fill="#f7f5ef"/>
+  <path d="M0 456q200-70 400 0t400 0v144H0Z" fill="#c4d9af"/>
+  <path d="M0 503q200-54 400 0t400 0v97H0Z" fill="#a9c96a"/>
+  <ellipse cx="400" cy="462" rx="150" ry="14" fill="#22502b" opacity=".15"/>
+  <path d="M280 168q120-22 240 0l16 280q-136 26-272 0Z" fill="#efe3cf" stroke="#8a5a2b" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M280 168q120 22 240 0" fill="none" stroke="#8a5a2b" stroke-width="6"/>
+  <path d="M292 158l10-18M330 154l6-20M372 150l2-20M414 150l-2-20M456 152l-4-20M496 156l-8-18" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+  <rect x="292" y="268" width="216" height="104" rx="12" fill="#8a5a2b"/>
+  <ellipse cx="400" cy="328" rx="54" ry="34" fill="#f7f5ef"/>
+  <circle cx="446" cy="300" r="20" fill="#f7f5ef"/>
+  <path d="M440 278q8-14 16 0" fill="#b3261e"/>
+  <path d="M464 302l14 5-14 5Z" fill="#e0ad2c"/>
+  <rect x="220" y="512" width="360" height="56" rx="28" fill="#f7f5ef"/>
+  <text x="400" y="549" fill="#173f2a" font-family="system-ui,sans-serif" font-size="26" text-anchor="middle">Ilustración referencial</text>
+</svg>
