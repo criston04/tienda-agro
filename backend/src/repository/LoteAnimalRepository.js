@@ -61,6 +61,28 @@ export function crearLoteAnimalRepository(ejecutor) {
             AND estado = 'ABIERTO' ${filtroPrecio}`, valores,
       ));
     },
+    // RN04, RN05: bloquea en orden de id (el mismo de /confirmar) y mide el plazo con el reloj de MySQL.
+    async bloquearParaCambio(ids, horasPlazo) {
+      if (!ids.length) return new Map();
+      const [filas] = await ejecutor.execute(
+        `SELECT l.*, p.nombre AS nombre_producto, p.unidad_medida, p.cantidad_minima_pedido,
+                (${VIGENTE}) AS vigente, (${FUTURA}) AS fecha_futura,
+                (NOW() <= TIMESTAMP(l.fecha_entrega) - INTERVAL ? HOUR) AS dentro_plazo
+           FROM lote_animal l JOIN producto p ON p.id_producto = l.id_producto
+          WHERE l.id_lote_animal IN (${marcadores(ids)}) ORDER BY l.id_lote_animal FOR UPDATE OF l`,
+        [horasPlazo, ...ids],
+      );
+      return new Map(filas.map(fila => [fila.id_lote_animal,
+        { ...paraOperar(fila), dentroDelPlazo: Boolean(fila.dentro_plazo) }]));
+    },
+    // RN04: devuelve cupos; chk_lote_cupo_tope es la red de seguridad contra una devolución doble.
+    async devolverCupo(id, cantidad) {
+      return afectaUnaFila(await ejecutor.execute(
+        `UPDATE lote_animal SET cupo_disponible = cupo_disponible + ?
+          WHERE id_lote_animal = ? AND cupo_disponible + ? <= cupo_total`,
+        [cantidad, id, cantidad],
+      ));
+    },
     async fechaRecojo(ids) {
       if (!ids.length) return null;
       const [[{ fecha_recojo }]] = await ejecutor.execute(

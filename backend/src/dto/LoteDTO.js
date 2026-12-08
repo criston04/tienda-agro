@@ -1,5 +1,7 @@
 import { ESTADOS_LOTE } from '../model/LoteAnimal.js';
-import { enteroPositivo, exigirCamposValidos, validarId } from './validacion.js';
+import {
+  MENSAJE_IMPORTE, enteroPositivo, exigirCamposValidos, importeValido, validarAlcance, validarId,
+} from './validacion.js';
 
 const PRODUCTO_INVALIDO = 'Seleccione un producto válido.';
 
@@ -19,12 +21,8 @@ function validarDatos({ fechaEntrega, cupoTotal, precioUnitario }, campos, oblig
     && (!Number.isInteger(cupoTotal) || cupoTotal < 1 || cupoTotal > 100000)) {
     campos.cupoTotal = 'El cupo debe ser un número entero entre 1 y 100000.';
   }
-  if (obligatorio || precioUnitario !== undefined) {
-    const enCentimos = typeof precioUnitario === 'number' ? precioUnitario * 100 : NaN;
-    const centimos = Math.round(enCentimos);
-    if (!(Math.abs(centimos - enCentimos) < 1e-6 && centimos >= 1 && centimos <= 9999999)) {
-      campos.precioUnitario = 'Ingrese un precio mayor que 0 con hasta dos decimales.';
-    }
+  if ((obligatorio || precioUnitario !== undefined) && !importeValido(precioUnitario)) {
+    campos.precioUnitario = MENSAJE_IMPORTE;
   }
 }
 
@@ -55,11 +53,11 @@ export function validarCambioLote(cuerpo) {
   return { ...datos, estado };
 }
 
-export function validarFiltroLotes({ producto, alcance = 'abiertos' } = {}) {
+export function validarFiltroLotes({ producto, alcance: pedido } = {}) {
   const campos = {};
   const idProducto = enteroPositivo(producto);
   if (producto !== undefined && !idProducto) campos.producto = PRODUCTO_INVALIDO;
-  if (!['abiertos', 'todos'].includes(alcance)) campos.alcance = 'Indique abiertos o todos.';
+  const alcance = validarAlcance(pedido, 'abiertos', campos);
   exigirCamposValidos(campos);
   return { idProducto, alcance };
 }

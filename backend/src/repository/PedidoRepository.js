@@ -1,6 +1,13 @@
 import { detalleDesdeFila, historialDesdeFila, pedidoDesdeFila } from '../model/Pedido.js';
 import { afectaUnaFila } from './consultas.js';
 
+// Vista del pedido (RF08): la fecha de recojo es la entrega más próxima de sus lotes.
+const SELECT_PEDIDO = `SELECT p.*, c.tipo_documento, c.numero_documento, c.nombre_o_razon_social,
+    (SELECT MIN(l.fecha_entrega) FROM detalle_pedido d
+      JOIN lote_animal l ON l.id_lote_animal = d.id_lote_animal
+      WHERE d.id_pedido = p.id_pedido) AS fecha_recojo
+   FROM pedido p JOIN cliente c ON c.id_cliente = p.id_cliente`;
+
 export function crearPedidoRepository(ejecutor) {
   return {
     async crear({ idCliente, idUsuarioRegistro }) {
@@ -36,15 +43,43 @@ export function crearPedidoRepository(ejecutor) {
       return { id: fila.id_pedido, idCliente: fila.id_cliente, estado: fila.estado, total: Number(fila.total) };
     },
     async buscarPorId(id) {
-      const [[fila]] = await ejecutor.execute(
-        `SELECT p.*, c.tipo_documento, c.numero_documento, c.nombre_o_razon_social,
-            (SELECT MIN(l.fecha_entrega) FROM detalle_pedido d
-              JOIN lote_animal l ON l.id_lote_animal = d.id_lote_animal
-              WHERE d.id_pedido = p.id_pedido) AS fecha_recojo
-           FROM pedido p JOIN cliente c ON c.id_cliente = p.id_cliente WHERE p.id_pedido = ?`,
-        [id],
-      );
+      const [[fila]] = await ejecutor.execute(`${SELECT_PEDIDO} WHERE p.id_pedido = ?`, [id]);
       return pedidoDesdeFila(fila);
+    },
+    // RF08, HU007: «Mis pedidos» (idx_pedido_cliente) y bandeja del personal (idx_pedido_estado).
+    async listar({ idCliente, estado, desde, hasta, limite, desplazamiento }) {
+      const condiciones = [];
+      const valores = [];
+      if (idCliente != null) {
+        condiciones.push('p.id_cliente = ?');
+        valores.push(idCliente);
+      }
+      if (estado != null) {
+        condiciones.push('p.estado = ?');
+        valores.push(estado);
+      }
+      if (desde != null) {
+        condiciones.push('p.fecha_registro >= CAST(? AS DATE)');
+        valores.push(desde);
+      }
+      if (hasta != null) {
+        condiciones.push('p.fecha_registro < CAST(? AS DATE) + INTERVAL 1 DAY');
+        valores.push(hasta);
+      }
+      const filtro = condiciones.length ? `WHERE ${condiciones.join(' AND ')}` : '';
+      const [filas] = await ejecutor.query(
+        `${SELECT_PEDIDO} ${filtro} ORDER BY p.fecha_registro DESC, p.id_pedido DESC LIMIT ? OFFSET ?`,
+        [...valores, limite, desplazamiento],
+      );
+      const [[{ total }]] = await ejecutor.execute(`SELECT COUNT(*) AS total FROM pedido p ${filtro}`, valores);
+      return { pedidos: filas.map(pedidoDesdeFila), total: Number(total) };
+    },
+    // RF10, RN05: traslada la reserva de la línea; fk_detalle_lote exige que el lote sea del mismo producto.
+    async cambiarLoteLinea(idDetalle, idPedido, idLoteDestino) {
+      return afectaUnaFila(await ejecutor.execute(
+        'UPDATE detalle_pedido SET id_lote_animal = ? WHERE id_detalle_pedido = ? AND id_pedido = ?',
+        [idLoteDestino, idDetalle, idPedido],
+      ));
     },
     async listarLineas(idPedido) {
       const [filas] = await ejecutor.execute(
