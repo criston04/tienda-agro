@@ -1,4 +1,4 @@
-import { comercio, iniciarComercio, hoyEnLima } from './apoyo/comercio.js';
+import { comercio, iniciarComercio, hoyEnLima, horaEnLima } from './apoyo/comercio.js';
 /**
  * Utilidades de prueba: levantar servidores en un puerto libre y repositorios en memoria
  * que imitan las restricciones de MySQL (UNIQUE, transacción con reversión).
@@ -20,12 +20,15 @@ const duplicado = (campo) => Object.assign(new Error(`Duplicate entry for key '$
   code: 'ER_DUP_ENTRY', sqlMessage: `Duplicate entry for key '${campo}'`,
 });
 
-export function crearReposEnMemoria({ hoy = hoyEnLima, datos } = {}) {
+// `ahora` es el reloj de las marcas de tiempo y del plazo (RN04, RN05): por defecto, el `hoy`
+// (que las pruebas fijan) con la hora actual de Lima, para que fechas y plazos sean coherentes.
+export function crearReposEnMemoria({ hoy = hoyEnLima, ahora, datos } = {}) {
+  const reloj = ahora ?? (() => new Date(`${hoy()}T${horaEnLima()}-05:00`));
   const estado = { clientes: [], usuarios: [], consultas: [], siguienteCliente: 1, siguienteUsuario: 1 };
 
-  iniciarComercio(estado, hoy, datos);
+  iniciarComercio(estado, hoy, datos, reloj);
   const construir = () => ({
-    ...comercio(estado, hoy),
+    ...comercio(estado, hoy, reloj),
     clientes: {
       async buscarPorIdUsuario(id) { return structuredClone(estado.clientes.find(c => c.idUsuario === id) ?? null); },
       async buscarPorId(id) {
@@ -57,6 +60,7 @@ export function crearReposEnMemoria({ hoy = hoyEnLima, datos } = {}) {
       },
     },
     usuarios: {
+      async cambiarPassword(id, passwordHash) { estado.usuarios.find(u => u.id === id).passwordHash = passwordHash; },
       async bloquearAdminsActivos() { return estado.usuarios.filter(u => u.activo && u.rol === 'ADMIN').map(u => ({...u})); },
       async actualizar(id, cambios) { Object.assign(estado.usuarios.find(u => u.id === id), Object.fromEntries(Object.entries(cambios).filter(([,v])=>v!==undefined))); },
       async listar({ buscar, rol, activo, limite=12, desplazamiento=0 }) {
@@ -92,6 +96,12 @@ export function crearReposEnMemoria({ hoy = hoyEnLima, datos } = {}) {
     },
   });
 
+  // LIMITACIÓN CONOCIDA: esta transacción es un candado global; toda transacción espera a la anterior.
+  // Sirve para probar reglas de negocio y la reversión ante errores, pero NUNCA produce interbloqueos ni
+  // CONFLICTO_CONCURRENCIA y no revela problemas de orden de bloqueo. La concurrencia real (RNF08) solo se
+  // prueba en test-mysql/ contra MySQL 8.4 (p. ej. PI-S4-8: cancelaciones simultáneas de pedidos distintos).
+  // Tampoco imita el AUTO_INCREMENT que consume INSERT ... ON DUPLICATE KEY UPDATE: no fije ids de existencia
+  // creados tras una entrada si la prueba debe valer en ambos entornos.
   let turno = Promise.resolve();
   return {
     estado, ...construir(),
