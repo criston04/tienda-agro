@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  agregarProducto, agregarReserva, borradorDesdePedido, borradorVacio, cuerpoPedido,
+  agregarProducto, agregarReserva, borradorDesdePedido, borradorParaOtroCliente, borradorVacio, cuerpoPedido,
+  mensajeDescarte,
 } from '../lib/pedido.js';
 
 const lote = {
@@ -59,4 +60,15 @@ test('solo la creación por personal envía idCliente y el cuerpo excluye metada
   assert.deepEqual(cuerpoPedido(nuevo, true), { idCliente: 22, lineas });
   assert.deepEqual(cuerpoPedido(nuevo, false), { lineas });
   assert.deepEqual(cuerpoPedido({ ...nuevo, idPedido: 2 }, true), { lineas });
+});
+
+test('cierre: tras un rechazo RN09 el personal pasa las líneas a otro cliente o descarta el borrador', () => {
+  const fijado = { idPedido: 9, idCliente: 4, lineas: [{ idProducto: 6, idLoteAnimal: null, cantidad: 4, nombreProducto: 'x' }] };
+  const nuevo = borradorParaOtroCliente(fijado);
+  assert.deepEqual(nuevo, { idPedido: null, idCliente: null, lineas: [{ idProducto: 6, idLoteAnimal: null, cantidad: 4 }] });
+  assert.equal(fijado.idPedido, 9);
+  // Sin pedido guardado, el cuerpo de un personal exige elegir cliente de nuevo (idCliente null).
+  assert.deepEqual(cuerpoPedido({ ...nuevo, idCliente: 7 }, true), { idCliente: 7, lineas: nuevo.lineas });
+  assert.match(mensajeDescarte('PED-000009'), /PED-000009 sigue pendiente en la bandeja; no reserva cupos ni descuenta stock/);
+  assert.equal(mensajeDescarte(null), 'Borrador descartado.');
 });
