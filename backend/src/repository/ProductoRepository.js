@@ -18,10 +18,17 @@ const DISPONIBILIDAD = `
        AND l.cupo_disponible >= p.cantidad_minima_pedido)
   END AS proxima_entrega`;
 
+// Lista blanca de columnas editables desde el panel (RF04): los valores siempre van como parámetros.
+const EDITABLES = {
+  idCategoria: 'id_categoria', nombre: 'nombre', descripcion: 'descripcion', imagenUrl: 'imagen_url',
+  precioUnitario: 'precio_unitario', unidadMedida: 'unidad_medida', cantidadMinimaPedido: 'cantidad_minima_pedido',
+  stockMinimo: 'stock_minimo', activo: 'activo',
+};
+
 export function crearProductoRepository(ejecutor) {
   return {
-    async listar({ idCategoria, buscar, limite, desplazamiento, diasMinimosVencimiento = 15 }) {
-      const filtros = [ACTIVOS];
+    async listar({ idCategoria, buscar, limite, desplazamiento, diasMinimosVencimiento = 15, incluirInactivos = false }) {
+      const filtros = [incluirInactivos ? '1 = 1' : ACTIVOS];
       const valores = [];
       if (idCategoria != null) {
         filtros.push('p.id_categoria = ?');
@@ -40,12 +47,46 @@ export function crearProductoRepository(ejecutor) {
       const [[{ total }]] = await ejecutor.execute(`SELECT COUNT(*) AS total ${origen}`, valores);
       return { productos: filas.map(productoDesdeFila), total: Number(total) };
     },
-    async buscarPorId(id, { diasMinimosVencimiento = 15 } = {}) {
+    async buscarPorId(id, { diasMinimosVencimiento = 15, incluirInactivos = false } = {}) {
       const [[fila]] = await ejecutor.execute(
-        `SELECT ${COLUMNAS}, ${DISPONIBILIDAD} ${TABLAS} WHERE ${ACTIVOS} AND p.id_producto = ?`,
+        `SELECT ${COLUMNAS}, ${DISPONIBILIDAD} ${TABLAS} WHERE ${incluirInactivos ? '1 = 1' : ACTIVOS} AND p.id_producto = ?`,
         [diasMinimosVencimiento, id],
       );
       return productoDesdeFila(fila);
+    },
+    // Producto con su tipo de control, activo o no: FOR UPDATE al editarlo, FOR SHARE al registrar una entrada.
+    async bloquear(id, { compartido = false } = {}) {
+      const [[fila]] = await ejecutor.execute(
+        `SELECT ${COLUMNAS} ${TABLAS} WHERE p.id_producto = ? ${compartido ? 'FOR SHARE OF p' : 'FOR UPDATE OF p'}`, [id],
+      );
+      return productoDesdeFila(fila);
+    },
+    async crear({ idCategoria, nombre, descripcion, imagenUrl = null, precioUnitario, unidadMedida,
+      cantidadMinimaPedido = 1, stockMinimo = 0 }) {
+      const [resultado] = await ejecutor.execute(
+        `INSERT INTO producto (id_categoria, nombre, descripcion, imagen_url, precio_unitario, unidad_medida,
+                               cantidad_minima_pedido, stock_minimo)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        [idCategoria, nombre, descripcion, imagenUrl, precioUnitario, unidadMedida, cantidadMinimaPedido, stockMinimo],
+      );
+      return resultado.insertId;
+    },
+    async actualizar(id, cambios) {
+      const pares = Object.entries(cambios).filter(([clave, valor]) => Object.hasOwn(EDITABLES, clave) && valor !== undefined);
+      if (!pares.length) return;
+      await ejecutor.execute(
+        `UPDATE producto SET ${pares.map(([clave]) => `${EDITABLES[clave]} = ?`).join(', ')} WHERE id_producto = ?`,
+        [...pares.map(([clave, valor]) => (clave === 'activo' ? Number(valor) : valor)), id],
+      );
+    },
+    // RF05: la ficha es una composición del producto y se reemplaza completa (misma transacción).
+    async reemplazarFicha(id, ficha) {
+      await ejecutor.execute('DELETE FROM ficha_tecnica WHERE id_producto = ?', [id]);
+      if (!ficha.length) return;
+      await ejecutor.execute(
+        `INSERT INTO ficha_tecnica (id_producto, atributo, valor, orden) VALUES ${ficha.map(() => '(?, ?, ?, ?)').join(', ')}`,
+        ficha.flatMap(({ atributo, valor }, i) => [id, atributo, valor, i + 1]),
+      );
     },
     async listarFicha(id) {
       const [filas] = await ejecutor.execute(
