@@ -21,7 +21,7 @@ try {
 }
 
 const app = crearApp({ config, repos: crearRepositorios(pool) });
-app.listen(config.puerto, () => {
-  console.log(`API de la tienda agropecuaria en http://localhost:${config.puerto}/api`);
+app.listen(config.puerto, config.host, () => {
+  console.log(`API de la tienda agropecuaria en http://${config.host}:${config.puerto}/api`);
   console.log(`json.pe: ${config.jsonPe.baseUrl} (tiempo máximo ${config.jsonPe.timeoutMs} ms)`);
 });

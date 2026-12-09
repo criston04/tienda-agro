@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Conejo Nueva Zelanda de recría (ilustración referencial)</title>
+  <rect width="800" height="600" fill="#e7f1e4"/>
+  <circle cx="400" cy="262" r="168" fill="#f7f5ef"/>
+  <path d="M0 456q200-70 400 0t400 0v144H0Z" fill="#c4d9af"/>
+  <path d="M0 503q200-54 400 0t400 0v97H0Z" fill="#a9c96a"/>
+  <ellipse cx="400" cy="452" rx="150" ry="14" fill="#22502b" opacity=".15"/>
+  <ellipse cx="380" cy="380" rx="130" ry="74" fill="#ffffff" stroke="#d9d6cb" stroke-width="4"/>
+  <circle cx="490" cy="318" r="56" fill="#ffffff" stroke="#d9d6cb" stroke-width="4"/>
+  <path d="M470 272c-14-70-4-120 18-124 22 4 22 60 10 124Z" fill="#ffffff" stroke="#d9d6cb" stroke-width="4"/>
+  <path d="M500 272c4-72 26-116 48-112 18 10 4 66-22 118Z" fill="#ffffff" stroke="#d9d6cb" stroke-width="4"/>
+  <path d="M482 262c-6-46 0-80 8-86M512 266c8-42 20-70 30-78" stroke="#f1c4c0" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <circle cx="508" cy="312" r="8" fill="#b3261e"/>
+  <circle cx="545" cy="330" r="6" fill="#e39a95"/>
+  <circle cx="254" cy="372" r="22" fill="#ffffff" stroke="#d9d6cb" stroke-width="4"/>
+  <ellipse cx="452" cy="444" rx="34" ry="12" fill="#ffffff" stroke="#d9d6cb" stroke-width="4"/>
+  <rect x="220" y="512" width="360" height="56" rx="28" fill="#f7f5ef"/>
+  <text x="400" y="549" fill="#173f2a" font-family="system-ui,sans-serif" font-size="26" text-anchor="middle">Ilustración referencial</text>
+</svg>
