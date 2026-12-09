@@ -19,6 +19,8 @@ const entero = (valor, porDefecto) => {
 
 export const config = {
   puerto: numero(process.env.PORT, 4000),
+  // Interfaz de escucha. Por omisión solo el bucle local: detrás de Apache la API no se publica en la red.
+  host: process.env.HOST?.trim() || '127.0.0.1',
   origenFrontend: process.env.FRONTEND_ORIGIN || 'http://localhost:3000',
 
   jsonPe: {
@@ -53,5 +55,7 @@ export const config = {
     diasMinimosVencimiento: entero(process.env.DIAS_MINIMOS_VENCIMIENTO, 15),
     catalogoPorPagina: entero(process.env.CATALOGO_POR_PAGINA, 12),
     maxLineasPedido: entero(process.env.MAX_LINEAS_PEDIDO, 20),
+    // RN04, RN05: valor propuesto, por confirmar con la tienda.
+    horasPlazoCambios: entero(process.env.HORAS_PLAZO_CAMBIOS, 48),
   },
 };

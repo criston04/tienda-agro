@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Sobre de complejo B con electrolitos (ilustración referencial)</title>
+  <rect width="800" height="600" fill="#e7f1e4"/>
+  <circle cx="400" cy="262" r="168" fill="#f7f5ef"/>
+  <path d="M0 456q200-70 400 0t400 0v144H0Z" fill="#c4d9af"/>
+  <path d="M0 503q200-54 400 0t400 0v97H0Z" fill="#a9c96a"/>
+  <ellipse cx="400" cy="462" rx="130" ry="12" fill="#22502b" opacity=".15"/>
+  <path d="M296 168h208l12 278H284Z" fill="#ffffff" stroke="#b9c7b5" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M296 168h208v24H296Z" fill="#8a5a2b"/>
+  <path d="M304 178h192" stroke="#f7f5ef" stroke-width="3" stroke-dasharray="8 8"/>
+  <rect x="314" y="246" width="172" height="130" rx="12" fill="#8a5a2b"/>
+  <path d="M410 268l-44 64h32l-14 48 50-70h-34Z" fill="#f2c94c"/>
+  <rect x="220" y="512" width="360" height="56" rx="28" fill="#f7f5ef"/>
+  <text x="400" y="549" fill="#173f2a" font-family="system-ui,sans-serif" font-size="26" text-anchor="middle">Ilustración referencial</text>
+</svg>

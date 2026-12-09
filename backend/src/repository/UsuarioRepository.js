@@ -58,6 +58,11 @@ export function crearUsuarioRepository(ejecutor) {
       );
     },
 
+    // Solo la usan los guiones de administración (scripts/cuentas-demo.js); la API no cambia claves.
+    async cambiarPassword(id, passwordHash) {
+      await ejecutor.execute('UPDATE usuario SET password_hash = ? WHERE id_usuario = ?', [passwordHash, id]);
+    },
+
     async bloquearAdminsActivos() {
       const [filas] = await ejecutor.execute(
         "SELECT id_usuario FROM usuario WHERE rol = 'ADMIN' AND activo = 1 ORDER BY id_usuario FOR UPDATE",

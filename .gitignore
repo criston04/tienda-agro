@@ -1,7 +1,10 @@
 # Secretos y dependencias
-.env
-.env.*
 !.env.example
 node_modules/
 .next/
 out/
+
+# Archivos que genera "next dev" para asistentes de código
+frontend/AGENTS.md
+frontend/CLAUDE.md
+config.bat

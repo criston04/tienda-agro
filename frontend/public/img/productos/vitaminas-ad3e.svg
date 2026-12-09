@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="titulo">
+  <title id="titulo">Frasco de vitaminas AD3E (ilustración referencial)</title>
+  <rect width="800" height="600" fill="#e7f1e4"/>
+  <circle cx="400" cy="262" r="168" fill="#f7f5ef"/>
+  <path d="M0 456q200-70 400 0t400 0v144H0Z" fill="#c4d9af"/>
+  <path d="M0 503q200-54 400 0t400 0v97H0Z" fill="#a9c96a"/>
+  <ellipse cx="400" cy="462" rx="110" ry="12" fill="#22502b" opacity=".15"/>
+  <rect x="356" y="132" width="88" height="44" rx="8" fill="#8a5a2b"/>
+  <path d="M368 176h64v26q56 16 56 70v162q0 22-22 22H334q-22 0-22-22V272q0-54 56-70Z" fill="#ffffff" stroke="#b9c7b5" stroke-width="5"/>
+  <path d="M318 330h164v84H318Z" fill="#d6e8f0" opacity=".6"/>
+  <rect x="326" y="268" width="148" height="104" rx="10" fill="#e0ad2c"/>
+  <path d="M400 282c22 28 34 46 34 62a34 34 0 0 1-68 0c0-16 12-34 34-62Z" fill="#f7f5ef"/>
+  <rect x="220" y="512" width="360" height="56" rx="28" fill="#f7f5ef"/>
+  <text x="400" y="549" fill="#173f2a" font-family="system-ui,sans-serif" font-size="26" text-anchor="middle">Ilustración referencial</text>
+</svg>
