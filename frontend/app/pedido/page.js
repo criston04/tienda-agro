@@ -4,13 +4,15 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import AccesoRestringido from '@/components/AccesoRestringido';
+import EstadoPedido from '@/components/EstadoPedido';
+import HistorialPedido from '@/components/HistorialPedido';
 import LineasPedido from '@/components/LineasPedido';
 import SelectorCliente from '@/components/SelectorCliente';
 import { api } from '@/lib/api';
-import { fechaCorta, fechaHora, idPositivo } from '@/lib/formato';
+import { fechaCorta, idPositivo } from '@/lib/formato';
 import {
-  agregarReserva, borrarBorrador, borradorDesdePedido, borradorVacio, cuerpoPedido,
-  guardarBorrador, leerBorrador, MAX_LINEAS_PEDIDO,
+  agregarReserva, borrarBorrador, borradorDesdePedido, borradorParaOtroCliente, borradorVacio, cuerpoPedido,
+  guardarBorrador, leerBorrador, MAX_LINEAS_PEDIDO, mensajeDescarte,
 } from '@/lib/pedido';
 import { esPersonal, leerSesion } from '@/lib/sesion';
 import { useConsulta } from '@/lib/useConsulta';
@@ -174,7 +176,7 @@ function Editor({ sesion, idUrl, loteUrl }) {
   if (cargando) return <p className="vacio" role="status">Cargando pedido…</p>;
   if (soloLectura) {
     return (
-      <DetallePedido pedido={cerrado.pedido} confirmadoAqui={cerrado.confirmadoAqui} alVolver={() => {
+      <DetallePedido pedido={cerrado.pedido} confirmadoAqui={cerrado.confirmadoAqui} personal={personal} alVolver={() => {
         setCerrado(null);
         router.replace('/pedido/');
       }} />
@@ -229,7 +231,30 @@ function Editor({ sesion, idUrl, loteUrl }) {
           onClick={() => guardar(true)}>Confirmar pedido y reserva</button>
         {ocupado && <span role="status">Procesando pedido…</span>}
       </div>
-      {pedidoGuardado && <Historial eventos={pedidoGuardado.historial} />}
+      {(lineas.length > 0 || borrador.idPedido || borrador.idCliente) && (
+        <div className="acciones descarte-borrador">
+          {personal && borrador.idPedido && (
+            <button type="button" className="boton secundario" disabled={ocupado} onClick={() => {
+              guardarLocal(borradorParaOtroCliente(borrador));
+              setGuardado(null);
+              setClienteElegido(null);
+              setError(null);
+              setMensaje('Las líneas pasaron a un pedido nuevo: elija el cliente y guarde o confirme.');
+            }}>Usar las líneas con otro cliente</button>
+          )}
+          <button type="button" className="boton peligro" disabled={ocupado} onClick={() => {
+            const codigo = borrador.idPedido ? (pedidoGuardado?.codigo ?? `#${borrador.idPedido}`) : null;
+            borrarBorrador(usuario.id);
+            setBorrador(borradorVacio());
+            setGuardado(null);
+            setClienteElegido(null);
+            setError(null);
+            setIdAnterior(null);
+            setMensaje(mensajeDescarte(codigo));
+          }}>Descartar borrador</button>
+        </div>
+      )}
+      {pedidoGuardado && <HistorialPedido eventos={pedidoGuardado.historial} />}
     </>
   );
 }
@@ -275,36 +300,24 @@ function useLineas(lineas, guardadas = []) {
   });
 }
 
-function DetallePedido({ pedido, confirmadoAqui, alVolver }) {
+function DetallePedido({ pedido, confirmadoAqui, personal, alVolver }) {
+  const seguimiento = personal ? `/panel/pedidos/?id=${pedido.id}` : `/mis-pedidos/?id=${pedido.id}`;
   return (
     <>
       <h1>Pedido {pedido.codigo}</h1>
       {confirmadoAqui && <p className="aviso exito" role="status">Pedido {pedido.codigo} confirmado.</p>}
       <section className="tarjeta">
-        <p><strong>Estado</strong> · {pedido.estado}</p>
+        <p><strong>Estado</strong> · <EstadoPedido estado={pedido.estado} /></p>
         <p><strong>Cliente</strong> · {pedido.cliente.nombreORazonSocial}</p>
         <p><strong>Recojo</strong> · {pedido.fechaRecojo ? fechaCorta(pedido.fechaRecojo) : 'En tienda desde la confirmación'}</p>
         <LineasPedido lineas={pedido.lineas} editable={false} />
       </section>
-      <Historial eventos={pedido.historial} />
-      <button type="button" className="boton secundario" onClick={alVolver}>Volver al borrador</button>
+      <HistorialPedido eventos={pedido.historial} />
+      <div className="acciones">
+        {/* HU007: el seguimiento, la cancelación y la reprogramación viven en P12 (cliente) y P13 (personal). */}
+        <Link className="boton principal" href={seguimiento}>{personal ? 'Ir a la bandeja de pedidos' : 'Ver en mis pedidos'}</Link>
+        <button type="button" className="boton secundario" onClick={alVolver}>Volver al borrador</button>
+      </div>
     </>
-  );
-}
-
-function Historial({ eventos }) {
-  if (!eventos?.length) return null;
-  return (
-    <section className="tarjeta historial-pedido">
-      <h2>Historial del pedido</h2>
-      <ul>
-        {eventos.map((evento, indice) => (
-          <li key={indice}>
-            {fechaHora(evento.fechaHora)} · {evento.usuario} · {evento.estadoAnterior ? `${evento.estadoAnterior} → ` : ''}{evento.estadoNuevo}
-            {evento.observacion && <small className="ayuda"> · {evento.observacion}</small>}
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

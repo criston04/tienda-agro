@@ -14,7 +14,7 @@ export default function LineasPedido({ lineas, campos = {}, ocupado, editable = 
   return (
     <>
       <div className="tabla-envoltura" tabIndex={0} role="region" aria-label="Líneas del pedido">
-        <table className="tabla tabla-pedido">
+        <table className="tabla tabla-pedido tabla-apilable">
           <thead>
             <tr><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th>
               {editable && <th><span className="solo-lector">Acciones</span></th>}</tr>
@@ -26,7 +26,7 @@ export default function LineasPedido({ lineas, campos = {}, ocupado, editable = 
               const nombre = linea.nombreProducto ?? `Producto #${linea.idProducto}`;
               return (
                 <tr key={`${linea.idProducto}:${linea.idLoteAnimal}`}>
-                  <td>
+                  <td data-etiqueta="Producto"><div className="celda-valor">
                     <strong>{nombre}</strong>
                     {linea.idLoteAnimal != null && (
                       <small className="secundario">
@@ -34,8 +34,8 @@ export default function LineasPedido({ lineas, campos = {}, ocupado, editable = 
                       </small>
                     )}
                     {mensaje && <p className="error-campo">{mensaje}</p>}
-                  </td>
-                  <td>
+                  </div></td>
+                  <td data-etiqueta={editable ? undefined : 'Cantidad'}><div className="celda-valor">
                     {editable ? (
                       <Campo id={`cantidad-${i}`} etiqueta={`Cantidad (${i + 1})`} type="number" inputMode="numeric"
                         value={linea.cantidad ?? ''} min={1} max={99999} step={1} disabled={ocupado}
@@ -43,11 +43,11 @@ export default function LineasPedido({ lineas, campos = {}, ocupado, editable = 
                         onChange={(e) => alCambiar(i, e.target.value === '' ? null : e.target.valueAsNumber)} />
                     ) : <span>{linea.cantidad}</span>}
                     {linea.unidadMedida && <small className="secundario">{linea.unidadMedida}</small>}
-                  </td>
-                  <td className="numero">{soles(linea.precioUnitario)}</td>
-                  <td className="numero">{soles(subtotales[i] === null ? null : subtotales[i] / 100)}</td>
+                  </div></td>
+                  <td data-etiqueta="Precio unitario" className="numero">{soles(linea.precioUnitario)}</td>
+                  <td data-etiqueta="Subtotal" className="numero">{soles(subtotales[i] === null ? null : subtotales[i] / 100)}</td>
                   {editable && (
-                    <td><button className="boton secundario pequeno" type="button" disabled={ocupado}
+                    <td className="celda-accion"><button className="boton secundario pequeno" type="button" disabled={ocupado}
                       aria-label={`Quitar ${nombre}, línea ${i + 1}`} onClick={() => alQuitar(i)}>Quitar</button></td>
                   )}
                 </tr>

@@ -8,11 +8,18 @@ export const TRANSICIONES = {
   CANCELADO: [],
 };
 export const IMPORTE_MAXIMO = 99999999.99;
+export const MOTIVO_MAXIMO = 255;
 export const centimos = (importe) => Math.round(importe * 100);
 export const codigoPedido = (id) => 'PED-' + String(id).padStart(6, '0');
 
 export function puedeTransitar(de, a) {
   return Object.hasOwn(TRANSICIONES, de) && TRANSICIONES[de].includes(a);
+}
+
+// RN04, RN05: cancelar o reprogramar se admite hasta `horas` antes de las 00:00 (hora de Lima)
+// del día de entrega. MySQL hace la misma cuenta con NOW() <= TIMESTAMP(fecha) - INTERVAL ? HOUR.
+export function dentroDelPlazo(fechaEntrega, ahora, horas) {
+  return ahora.getTime() <= Date.parse(fechaEntrega + 'T00:00:00-05:00') - horas * 3_600_000;
 }
 
 export function pedidoDesdeFila(fila) {
