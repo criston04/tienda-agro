@@ -95,8 +95,8 @@ function GestionClientes({ token }) {
         resultado.clientes.length === 0 ? (
           <p className="vacio">{buscar ? 'Ningún cliente coincide con la búsqueda.' : 'Aún no hay clientes registrados.'}</p>
         ) : (
-          <div className="tabla-envoltura">
-            <table className="tabla">
+          <div className="tabla-envoltura" tabIndex={0} role="region" aria-label="Clientes">
+            <table className="tabla tabla-apilable">
               <thead>
                 <tr>
                   <th>Documento</th>
@@ -110,22 +110,22 @@ function GestionClientes({ token }) {
               <tbody>
                 {resultado.clientes.map((c) => (
                   <tr key={c.id}>
-                    <td className="numero">
+                    <td data-etiqueta="Documento" className="numero">
                       <span className="etiqueta-doc">{c.tipoDocumento}</span> {c.numeroDocumento}
                     </td>
-                    <td>
+                    <td data-etiqueta="Nombre o razón social"><div className="celda-valor">
                       {c.nombreORazonSocial}
                       {c.telefono && <small className="secundario">{c.telefono}</small>}
-                    </td>
-                    <td>
+                    </div></td>
+                    <td data-etiqueta="SUNAT">
                       {c.tipoDocumento === 'RUC' && c.estadoSunat ? (
                         <span className={`insignia ${rucHabilitado(c.estadoSunat, c.condicionSunat) ? 'ok' : 'alerta'}`}>
                           {c.estadoSunat} · {c.condicionSunat}
                         </span>
                       ) : '—'}
                     </td>
-                    <td>{etiquetaRubro(c.rubroPecuario)}</td>
-                    <td>
+                    <td data-etiqueta="Rubro">{etiquetaRubro(c.rubroPecuario)}</td>
+                    <td data-etiqueta="Verificación">
                       {c.origenDatos === 'MANUAL' ? (
                         <span className="insignia alerta">Sin verificar</span>
                       ) : c.requiereReverificacion ? (
@@ -134,7 +134,7 @@ function GestionClientes({ token }) {
                         <span className="insignia ok">Vigente</span>
                       )}
                     </td>
-                    <td>
+                    <td className="celda-accion">
                       <button
                         type="button" className="boton pequeno secundario"
                         disabled={reverificando !== null} onClick={() => reverificar(c)}

@@ -111,22 +111,22 @@ function GestionLotes({ token }) {
       {consulta.datos?.lotes.length === 0 && <p className="vacio">Aún no hay lotes programados.</p>}
       {consulta.datos?.lotes.length > 0 && (
         <div className="tabla-envoltura" tabIndex={0} role="region" aria-label="Lotes programados">
-          <table className="tabla">
+          <table className="tabla tabla-apilable">
             <thead><tr><th>Producto</th><th>Entrega</th><th>Cupos</th><th>Precio unitario</th><th>Estado</th><th>Acciones</th></tr></thead>
             <tbody>
               {consulta.datos.lotes.map((lote) => {
                 const error = errorFila?.id === lote.id ? errorFila.error : null;
                 return (
                   <tr key={lote.id}>
-                    <td>{lote.producto.nombre}</td>
-                    <td className="numero">{fechaCorta(lote.fechaEntrega)}</td>
-                    <td>{lote.cupoDisponible} de {lote.cupoTotal} disponibles<small className="secundario">{lote.cupoReservado} reservados</small></td>
-                    <td className="numero">{soles(lote.precioUnitario)}</td>
-                    <td>
+                    <td data-etiqueta="Producto"><strong>{lote.producto.nombre}</strong></td>
+                    <td data-etiqueta="Entrega" className="numero">{fechaCorta(lote.fechaEntrega)}</td>
+                    <td data-etiqueta="Cupos"><div className="celda-valor">{lote.cupoDisponible} de {lote.cupoTotal} disponibles<small className="secundario">{lote.cupoReservado} reservados</small></div></td>
+                    <td data-etiqueta="Precio unitario" className="numero">{soles(lote.precioUnitario)}</td>
+                    <td data-etiqueta="Estado"><div className="celda-valor">
                       <span className={`insignia ${lote.vigente ? 'ok' : 'aviso-suave'}`}>{ESTADOS[lote.estado]}</span>
                       {lote.estado === 'ABIERTO' && !lote.vigente && <small className="secundario">Entrega vencida</small>}
-                    </td>
-                    <td>
+                    </div></td>
+                    <td className="celda-accion">
                       {lote.estado !== 'CANCELADO' && (
                         <div className="acciones">
                           <button type="button" className="boton pequeno secundario" disabled={ocupado} onClick={() => abrir(lote)}>Editar</button>

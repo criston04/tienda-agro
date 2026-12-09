@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { enlacesPanel } from '@/lib/navegacion';
 import { esPersonal, useSesion } from '@/lib/sesion';
 
 export default function Inicio() {
@@ -21,7 +22,11 @@ export default function Inicio() {
         <section className="tarjeta">
           <h2>Hola, {sesion.usuario.nombre}</h2>
           {esPersonal(sesion) ? (
-            <Link className="boton principal" href="/panel/clientes/">Ir a la gestión de clientes</Link>
+            <ul className="accesos-panel">
+              {enlacesPanel(sesion.usuario.rol).map(({ href, texto, descripcion }) => (
+                <li key={href}><Link href={href}><strong>{texto}</strong><span>{descripcion}</span></Link></li>
+              ))}
+            </ul>
           ) : (
             <Link className="boton secundario" href="/lotes/">Ver lotes de animales</Link>
           )}

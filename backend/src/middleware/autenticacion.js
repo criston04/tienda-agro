@@ -38,5 +38,8 @@ export function crearAutenticacion(authService) {
     next();
   };
 
-  return { opcional, requerida, requiereRol };
+  // Listados públicos con alcance=todos (D8 del plan): la sesión solo se lee, y se exige, cuando se pide todo.
+  const siPideTodo = (req, res, next) => (req.query.alcance === 'todos' ? requerida(req, res, next) : next());
+
+  return { opcional, requerida, requiereRol, siPideTodo };
 }

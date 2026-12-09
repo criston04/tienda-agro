@@ -18,6 +18,9 @@ import { crearProductoController } from './controller/ProductoController.js';
 import { crearUsuarioController } from './controller/UsuarioController.js';
 import { crearLoteAnimalController } from './controller/LoteAnimalController.js';
 import { crearPedidoController } from './controller/PedidoController.js';
+import { crearMetricaService } from './service/MetricaService.js';
+import { crearInventarioController } from './controller/InventarioController.js';
+import { crearMetricaController } from './controller/MetricaController.js';
 
 /**
  * Ensambla las capas: controller -> service -> repository.
@@ -36,24 +39,29 @@ export function crearServicios({ config, repos, fetchImpl, rondasBcrypt }) {
   const authService = crearAuthService({
     repos, clienteService, jwtSecreto: config.jwt.secreto, jwtExpiraEn: config.jwt.expiraEn, rondasBcrypt,
   });
-  const { diasMinimosVencimiento } = config.negocio ?? {};
+  const { diasMinimosVencimiento, horasPlazoCambios } = config.negocio ?? {};
   const productoService = crearProductoService({ repos, diasMinimosVencimiento });
   const usuarioService = crearUsuarioService({ repos, rondasBcrypt });
   const loteService = crearLoteService({ repos });
-  const inventarioService = crearInventarioService({ diasMinimosVencimiento });
-  const pedidoService = crearPedidoService({ repos, inventarioService, diasMinimosVencimiento });
+  const inventarioService = crearInventarioService({ repos, diasMinimosVencimiento });
+  const pedidoService = crearPedidoService({ repos, inventarioService, diasMinimosVencimiento, horasPlazoCambios });
+  const metricaService = crearMetricaService({ repos, inventarioService });
   return { consultaService, clienteService, authService, productoService, usuarioService, loteService,
-    inventarioService, pedidoService };
+    inventarioService, pedidoService, metricaService };
 }
 
 export function crearApp({ config, repos, fetchImpl, rondasBcrypt }) {
-  const { consultaService, clienteService, authService, productoService, usuarioService, loteService, pedidoService }
-    = crearServicios({ config, repos, fetchImpl, rondasBcrypt });
+  const { consultaService, clienteService, authService, productoService, usuarioService, loteService, pedidoService,
+    inventarioService, metricaService } = crearServicios({ config, repos, fetchImpl, rondasBcrypt });
   const { catalogoPorPagina, maxLineasPedido } = config.negocio ?? {};
   const auth = crearAutenticacion(authService);
 
   const app = express();
   app.disable('x-powered-by');
+  // Detrás de Apache (despliegue/), la conexión llega desde 127.0.0.1 y la IP real viene en X-Forwarded-For.
+  // Se confía SOLO en el proxy del bucle local: así cada cliente tiene su propio contador en los límites
+  // por IP (limite.js) y un cliente que se conecte directo no puede falsificar esa cabecera.
+  app.set('trust proxy', 'loopback');
   app.use(cabecerasSeguridad);
   app.use(cors(config.origenFrontend));
   app.use(express.json({ limit: '10kb' }));
@@ -64,11 +72,13 @@ export function crearApp({ config, repos, fetchImpl, rondasBcrypt }) {
     consultaService, auth, limites: config.limites, repoConsultas: repos.consultas,
   }));
   app.use('/api/clientes', crearClienteController({ clienteService, auth }));
-  app.use('/api/categorias', crearCategoriaController({ productoService }));
-  app.use('/api/productos', crearProductoController({ productoService, catalogoPorPagina }));
+  app.use('/api/categorias', crearCategoriaController({ productoService, auth }));
+  app.use('/api/productos', crearProductoController({ productoService, catalogoPorPagina, auth }));
   app.use('/api/usuarios', crearUsuarioController({ usuarioService, auth }));
   app.use('/api/lotes', crearLoteAnimalController({ loteService, auth }));
   app.use('/api/pedidos', crearPedidoController({ pedidoService, auth, maxLineas: maxLineasPedido }));
+  app.use('/api/inventario', crearInventarioController({ inventarioService, auth }));
+  app.use('/api/metricas', crearMetricaController({ metricaService, auth }));
 
   app.use(rutaNoEncontrada);
   app.use(manejadorErrores);

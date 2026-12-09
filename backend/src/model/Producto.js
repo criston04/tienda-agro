@@ -31,4 +31,9 @@ export function productoPublico({ id, nombre, descripcion, imagenUrl, precioUnit
   return { id, nombre, descripcion, imagenUrl, precioUnitario, unidadMedida, cantidadMinimaPedido, categoria, disponibilidad };
 }
 
+// Vista del panel de catálogo (ADMIN): agrega lo que el público no ve (RF04, HU015).
+export function productoAdministrable(producto) {
+  return { ...productoPublico(producto), stockMinimo: producto.stockMinimo, activo: producto.activo };
+}
+
 export const fichaDesdeFila = ({ atributo, valor }) => ({ atributo, valor });
